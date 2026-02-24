@@ -1,11 +1,30 @@
+'use client';
+
+import { useState, FormEvent } from 'react';
 import { CONTACT_INFO } from '@/lib/constants';
 
-export const metadata = {
-  title: 'Contact Us | StateWisePro',
-  description: 'Get in touch with StateWisePro. Visit our office, call us, or send a message. We\'re here to help.',
-};
+interface FormData {
+  name: string;
+  email: string;
+  service: string;
+  message: string;
+}
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState<FormData>({
+    name: '',
+    email: '',
+    service: 'Incorporation',
+    message: '',
+  });
+  const [submitted, setSubmitted] = useState<FormData | null>(null);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    setSubmitted({ ...formData });
+    setFormData({ name: '', email: '', service: 'Incorporation', message: '' });
+  };
+
   return (
     <>
       {/* Hero */}
@@ -24,63 +43,88 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {/* Contact Form */}
-            <div className="bg-white rounded-2xl p-8 border border-beige-dark">
-              <h2 className="text-2xl font-bold text-foreground mb-6">Send us a message</h2>
-              <form className="space-y-5">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-                    placeholder="Your name"
-                  />
+            <div className="space-y-8">
+              {submitted && (
+                <div className="bg-white rounded-2xl p-8 border border-beige-dark text-center">
+                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h2 className="text-2xl font-bold text-foreground mb-2">Message Submitted</h2>
+                  <p className="text-muted">Thank you for reaching out!</p>
                 </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1">
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
-                    placeholder="you@company.com"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="service" className="block text-sm font-medium text-foreground mb-1">
-                    Service of interest
-                  </label>
-                  <select
-                    id="service"
-                    className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+              )}
+
+              <div className="bg-white rounded-2xl p-8 border border-beige-dark">
+                <h2 className="text-2xl font-bold text-foreground mb-6">Send us a message</h2>
+                <form className="space-y-5" onSubmit={handleSubmit}>
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1">
+                      Full Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                      placeholder="Your name"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                      placeholder="you@company.com"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="service" className="block text-sm font-medium text-foreground mb-1">
+                      Service of interest
+                    </label>
+                    <select
+                      id="service"
+                      value={formData.service}
+                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                    >
+                      <option>Incorporation</option>
+                      <option>Accounting</option>
+                      <option>Company Secretary</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1">
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      rows={4}
+                      required
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-none"
+                      placeholder="Tell us about your needs..."
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full px-8 py-3.5 text-base font-semibold text-white bg-accent hover:bg-accent-hover rounded-full transition-colors"
                   >
-                    <option>Incorporation</option>
-                    <option>Accounting</option>
-                    <option>Company Secretary</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1">
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl border border-beige-dark bg-beige-light focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent resize-none"
-                    placeholder="Tell us about your needs..."
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="w-full px-8 py-3.5 text-base font-semibold text-white bg-accent hover:bg-accent-hover rounded-full transition-colors"
-                >
-                  Send Message
-                </button>
-              </form>
+                    Send Message
+                  </button>
+                </form>
+              </div>
             </div>
 
             {/* Contact Info */}
@@ -129,19 +173,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Schedule Call Card */}
-              <div className="bg-accent rounded-2xl p-8 text-white">
-                <h3 className="text-xl font-bold mb-3">Prefer to talk?</h3>
-                <p className="opacity-90 mb-6">
-                  Schedule a free 15-minute consultation with our team. We&apos;ll help you find the right services for your business.
-                </p>
-                <a
-                  href="#"
-                  className="inline-flex items-center px-6 py-3 bg-white text-accent font-semibold rounded-full hover:bg-beige transition-colors"
-                >
-                  Schedule a Call
-                </a>
-              </div>
             </div>
           </div>
         </div>

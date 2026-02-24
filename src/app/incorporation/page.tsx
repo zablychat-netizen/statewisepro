@@ -5,7 +5,7 @@ import CTABanner from '@/components/CTABanner';
 import { FormIcon, MapPinIcon, BankIcon, ShieldCheckIcon, TieIcon, ChatIcon } from '@/components/icons';
 
 export const metadata = {
-  title: 'Company Incorporation | Singapore, USA, UK & Hong Kong | StateWisePro',
+  title: 'Company Incorporation | USA, UK, Singapore & Hong Kong',
   description: 'Register your company online in Singapore, USA, UK, or Hong Kong. Fast, easy incorporation with registered address and bank account from day one.',
 };
 

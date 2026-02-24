@@ -4,8 +4,9 @@ import CTABanner from '@/components/CTABanner';
 import { ClipboardIcon, FileTextIcon, CloudIcon, ChatIcon } from '@/components/icons';
 
 export const metadata = {
-  title: 'Incorporation Pricing | StateWisePro',
-  description: 'Transparent pricing for company incorporation in Singapore, USA, UK, and Hong Kong. Choose the plan that fits your needs.',
+  title: 'Incorporation Pricing',
+  description: 'Transparent pricing for company incorporation in the USA, UK, Singapore, and Hong Kong. Choose the plan that fits your needs.',
+  alternates: { canonical: 'https://statewisepro.com/incorporation/price' },
 };
 
 export default function IncorporationPricingPage() {
@@ -82,8 +83,7 @@ export default function IncorporationPricingPage() {
       <CTABanner
         headline="Not sure which plan is right?"
         description="Talk to our team and we'll help you find the best option for your business."
-        primaryCTA={{ label: 'Schedule a Call', href: '#' }}
-        secondaryCTA={{ label: 'Get Started', href: '#' }}
+        primaryCTA={{ label: 'Get Started', href: '#' }}
         variant="dark"
       />
     </>

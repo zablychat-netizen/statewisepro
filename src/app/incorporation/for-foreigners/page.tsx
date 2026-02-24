@@ -4,8 +4,9 @@ import CTABanner from '@/components/CTABanner';
 import { CoinIcon, UserIcon, GlobeIcon, ScaleIcon, MapIcon, BankIcon } from '@/components/icons';
 
 export const metadata = {
-  title: 'International Incorporation for Foreigners | StateWisePro',
-  description: 'Incorporate your company in Singapore, USA, UK, or Hong Kong as a foreigner. No local director needed with our nominee director service.',
+  title: 'International Incorporation for Foreigners',
+  description: 'Incorporate your company in the USA, UK, Singapore, or Hong Kong as a foreigner. No local director needed with our nominee director service.',
+  alternates: { canonical: 'https://statewisepro.com/incorporation/for-foreigners' },
 };
 
 export default function ForeignerIncorporationPage() {

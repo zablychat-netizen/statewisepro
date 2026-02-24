@@ -4,8 +4,9 @@ import { HeartIcon, SparkleIcon, ShieldIcon } from '@/components/icons';
 import Image from 'next/image';
 
 export const metadata = {
-  title: 'About Us | StateWisePro',
+  title: 'About Us',
   description: 'Learn about StateWisePro - the company behind hassle-free incorporation and accounting for 27,000+ businesses worldwide.',
+  alternates: { canonical: 'https://statewisepro.com/about' },
 };
 
 export default function AboutPage() {

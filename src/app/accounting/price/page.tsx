@@ -4,8 +4,9 @@ import CTABanner from '@/components/CTABanner';
 import { LaptopIcon, LinkIcon, ShieldCheckIcon, UsersIcon } from '@/components/icons';
 
 export const metadata = {
-  title: 'Accounting Pricing | StateWisePro',
+  title: 'Accounting Pricing',
   description: 'Transparent pricing for accounting services. Monthly plans with no hidden fees.',
+  alternates: { canonical: 'https://statewisepro.com/accounting/price' },
 };
 
 export default function AccountingPricingPage() {
@@ -86,7 +87,7 @@ export default function AccountingPricingPage() {
       <CTABanner
         headline="Start with a free consultation"
         description="Not sure which plan is right for your business? Talk to our team."
-        primaryCTA={{ label: 'Schedule a Call', href: '#' }}
+        primaryCTA={{ label: 'Get Started', href: '#' }}
         variant="accent"
       />
     </>

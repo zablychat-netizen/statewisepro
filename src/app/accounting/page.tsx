@@ -5,7 +5,7 @@ import CTABanner from '@/components/CTABanner';
 import { BookOpenIcon, ReceiptIcon, ChartBarIcon, MoneyIcon, BankIcon, TrendUpIcon } from '@/components/icons';
 
 export const metadata = {
-  title: 'Accounting Services | StateWisePro',
+  title: 'Accounting Services',
   description: 'Expert accounting, tax filing, and bookkeeping services for businesses worldwide. Unlimited bookkeeping with smart software.',
 };
 

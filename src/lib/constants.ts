@@ -73,8 +73,8 @@ export const FOOTER_COLUMNS = [
 
 export const STATS = [
   { value: '92%', label: 'of customers recommend us' },
-  { value: '27k', label: 'StateWisePro clients worldwide' },
-  { value: '11k', label: 'companies opened globally' },
+  { value: '5k', label: 'StateWisePro clients worldwide' },
+  { value: '2k', label: 'companies opened globally' },
 ];
 
 export const TESTIMONIALS = [
@@ -96,8 +96,8 @@ export const TESTIMONIALS = [
 ];
 
 export const CONTACT_INFO = {
-  address: '89 Neil Road, #02-04, Singapore 088849',
-  phone: '+65 6232 6932',
+  address: '131 Oak Ave, Apt 15, Redwood City, CA 94061',
+  phone: '+1 201 293 6628',
   email: 'hello@statewisepro.com',
 };
 

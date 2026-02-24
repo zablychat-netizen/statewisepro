@@ -1,4 +1,11 @@
+import type { Metadata } from 'next';
 import Hero from '@/components/Hero';
+
+export const metadata: Metadata = {
+  title: 'StateWisePro - Hassle-free Incorporation & Accounting Worldwide',
+  description: 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for businesses in the USA, UK, Singapore & Hong Kong.',
+  alternates: { canonical: 'https://statewisepro.com' },
+};
 import ServiceCard from '@/components/ServiceCard';
 import PersonaCard from '@/components/PersonaCard';
 import TestimonialSection from '@/components/TestimonialSection';
@@ -19,7 +26,6 @@ export default function HomePage() {
         headline="Hassle-free incorporation and"
         highlightedText="expert accounting across the globe"
         primaryCTA={{ label: 'Get Started', href: '#' }}
-        secondaryCTA={{ label: 'Schedule a Call', href: '#' }}
         showRating
         imageSrc="/images/hero-illustration.png"
         imageAlt="Business team collaborating with charts and technology"
@@ -139,31 +145,6 @@ export default function HomePage() {
 
       {/* Testimonials */}
       <TestimonialSection />
-
-      {/* Partners */}
-      <section className="py-16 md:py-20 bg-beige">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="text-5xl font-bold text-accent mb-4">40+</div>
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-            Driving innovation through powerful collaboration
-          </h2>
-          <p className="text-muted mb-8">Trusted by leading companies and partners worldwide</p>
-          <div className="flex flex-wrap justify-center gap-8">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="w-28 h-14 bg-foreground/5 border border-foreground/8 rounded-xl flex items-center justify-center">
-                <svg viewBox="0 0 48 32" fill="none" className="w-12 h-8 text-foreground/30">
-                  {i === 0 && <><rect x="6" y="12" width="36" height="8" rx="4" fill="currentColor" /><circle cx="12" cy="16" r="6" fill="currentColor" opacity="0.6" /></>}
-                  {i === 1 && <><rect x="10" y="8" width="28" height="16" rx="3" fill="currentColor" opacity="0.5" /><rect x="14" y="11" width="20" height="10" rx="2" fill="currentColor" opacity="0.3" /></>}
-                  {i === 2 && <><circle cx="18" cy="16" r="8" fill="currentColor" opacity="0.5" /><rect x="26" y="12" width="14" height="8" rx="2" fill="currentColor" opacity="0.4" /></>}
-                  {i === 3 && <polygon points="24,6 38,16 24,26 10,16" fill="currentColor" opacity="0.4" />}
-                  {i === 4 && <><rect x="8" y="10" width="14" height="12" rx="2" fill="currentColor" opacity="0.5" /><rect x="26" y="10" width="14" height="12" rx="2" fill="currentColor" opacity="0.3" /></>}
-                  {i === 5 && <><circle cx="16" cy="16" r="6" fill="currentColor" opacity="0.4" /><circle cx="28" cy="16" r="6" fill="currentColor" opacity="0.5" /><circle cx="22" cy="10" r="6" fill="currentColor" opacity="0.3" /></>}
-                </svg>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* CTA Banner */}
       <CTABanner />

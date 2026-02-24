@@ -4,8 +4,9 @@ import CTABanner from '@/components/CTABanner';
 import { ClipboardIcon, CalendarIcon, UsersIcon, MapPinIcon, BookOpenIcon, ClockIcon } from '@/components/icons';
 
 export const metadata = {
-  title: 'Company Secretary Services | StateWisePro',
+  title: 'Company Secretary Services',
   description: 'Reliable corporate secretary services for your company. Stay compliant with local regulations.',
+  alternates: { canonical: 'https://statewisepro.com/secretary' },
 };
 
 export default function SecretaryPage() {
@@ -16,7 +17,6 @@ export default function SecretaryPage() {
         highlightedText="you can rely on"
         description="Companies in many jurisdictions must appoint a qualified company secretary. We handle all your statutory compliance so you stay on the right side of local regulations."
         primaryCTA={{ label: 'Get Started', href: '#' }}
-        secondaryCTA={{ label: 'Schedule a Call', href: '#' }}
       />
 
       <FeatureSection
