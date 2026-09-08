@@ -1,13 +1,12 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import CTABanner from '@/components/CTABanner';
 import { BookOpenIcon, ReceiptIcon, ChartBarIcon, MoneyIcon, BankIcon, TrendUpIcon } from '@/components/icons';
 
-export const metadata = {
-  title: 'Accounting Services',
-  description: 'Expert accounting, tax filing, and bookkeeping services for businesses worldwide. Unlimited bookkeeping with smart software.',
-};
+export const metadata: Metadata = pageMeta('Accounting Services', 'Expert accounting, tax filing, and bookkeeping services for businesses worldwide. Unlimited bookkeeping with smart software.', '/accounting');
 
 export default function AccountingPage() {
   return (
@@ -96,7 +95,7 @@ export default function AccountingPage() {
 
       <CTABanner
         headline="Switch your accounting to StateWisePro"
-        description="Join 27,000+ businesses that trust StateWisePro with their accounting and compliance."
+        description="Businesses across four countries trust StateWisePro with their accounting and compliance."
       />
     </>
   );

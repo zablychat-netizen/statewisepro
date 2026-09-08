@@ -1,13 +1,11 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { ClipboardIcon, CalendarIcon, UsersIcon, MapPinIcon, BookOpenIcon, ClockIcon } from '@/components/icons';
 
-export const metadata = {
-  title: 'Company Secretary Services',
-  description: 'Reliable corporate secretary services for your company. Stay compliant with local regulations.',
-  alternates: { canonical: 'https://statewisepro.com/secretary' },
-};
+export const metadata: Metadata = pageMeta('Company Secretary Services', 'Reliable corporate secretary services for your company. Stay compliant with local regulations.', '/secretary');
 
 export default function SecretaryPage() {
   return (

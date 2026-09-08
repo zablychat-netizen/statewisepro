@@ -1,13 +1,12 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import CTABanner from '@/components/CTABanner';
 import { FormIcon, MapPinIcon, BankIcon, ShieldCheckIcon, TieIcon, ChatIcon } from '@/components/icons';
 
-export const metadata = {
-  title: 'Company Incorporation | USA, UK, Singapore & Hong Kong',
-  description: 'Register your company online in Singapore, USA, UK, or Hong Kong. Fast, easy incorporation with registered address and bank account from day one.',
-};
+export const metadata: Metadata = pageMeta('Company Incorporation | USA, UK, Singapore & Hong Kong', 'Register your company online in Singapore, USA, UK, or Hong Kong. Fast, easy incorporation with registered address and bank account from day one.', '/incorporation');
 
 export default function IncorporationPage() {
   return (

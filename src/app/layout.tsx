@@ -23,30 +23,7 @@ export const metadata: Metadata = {
     template: '%s | StateWisePro',
   },
   description: 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for businesses in the USA, UK, Singapore & Hong Kong.',
-  keywords: ['company incorporation', 'business registration', 'accounting services', 'corporate secretary', 'tax filing', 'bookkeeping', 'StateWisePro', 'start a business', 'company formation'],
   authors: [{ name: 'StateWisePro' }],
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteUrl,
-    siteName: 'StateWisePro',
-    title: 'StateWisePro - Hassle-free Incorporation & Accounting Worldwide',
-    description: 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services worldwide.',
-    images: [
-      {
-        url: '/images/hero-illustration.png',
-        width: 1200,
-        height: 630,
-        alt: 'StateWisePro - Business Services',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'StateWisePro - Hassle-free Incorporation & Accounting Worldwide',
-    description: 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services worldwide.',
-    images: ['/images/hero-illustration.png'],
-  },
   robots: {
     index: true,
     follow: true,
@@ -57,9 +34,6 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  alternates: {
-    canonical: siteUrl,
   },
 };
 
@@ -76,19 +50,26 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
+              '@type': 'Organization',
+              '@id': `${siteUrl}/#organization`,
               name: 'StateWisePro',
-              description: 'Hassle-free incorporation and expert accounting services worldwide.',
               url: siteUrl,
-              telephone: '+1 201 293 6628',
+              description: 'Online company incorporation, accounting and corporate secretary services for businesses in the USA, UK, Singapore and Hong Kong.',
               email: 'hello@statewisepro.com',
-              address: {
-                '@type': 'PostalAddress',
-                streetAddress: '131 Oak Ave, Apt 15',
-                addressLocality: 'Redwood City',
-                addressRegion: 'CA',
-                postalCode: '94061',
-                addressCountry: 'US',
+              telephone: '+1 201 293 6628',
+              foundingDate: '2024',
+              areaServed: [
+                { '@type': 'Country', name: 'United States' },
+                { '@type': 'Country', name: 'United Kingdom' },
+                { '@type': 'Country', name: 'Singapore' },
+                { '@type': 'Country', name: 'Hong Kong' },
+              ],
+              contactPoint: {
+                '@type': 'ContactPoint',
+                contactType: 'sales',
+                email: 'hello@statewisepro.com',
+                telephone: '+1 201 293 6628',
+                availableLanguage: 'en',
               },
             }),
           }}

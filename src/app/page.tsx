@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Hero from '@/components/Hero';
 
-export const metadata: Metadata = {
-  title: 'StateWisePro - Hassle-free Incorporation & Accounting Worldwide',
-  description: 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for businesses in the USA, UK, Singapore & Hong Kong.',
-  alternates: { canonical: 'https://statewisepro.com' },
-};
+export const metadata: Metadata = pageMeta('StateWisePro - Hassle-free Incorporation & Accounting Worldwide', 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for businesses in the USA, UK, Singapore & Hong Kong.', '');
 import ServiceCard from '@/components/ServiceCard';
 import PersonaCard from '@/components/PersonaCard';
 import TestimonialSection from '@/components/TestimonialSection';

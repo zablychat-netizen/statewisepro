@@ -1,13 +1,11 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import PricingTable from '@/components/PricingTable';
 import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { LaptopIcon, LinkIcon, ShieldCheckIcon, UsersIcon } from '@/components/icons';
 
-export const metadata = {
-  title: 'Accounting Pricing',
-  description: 'Transparent pricing for accounting services. Monthly plans with no hidden fees.',
-  alternates: { canonical: 'https://statewisepro.com/accounting/price' },
-};
+export const metadata: Metadata = pageMeta('Accounting Pricing', 'Transparent monthly pricing for bookkeeping, tax filing and financial statements. Plans in USD from $200/month with no hidden fees.', '/accounting/price');
 
 export default function AccountingPricingPage() {
   return (

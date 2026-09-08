@@ -10,7 +10,7 @@ interface CTABannerProps {
 
 export default function CTABanner({
   headline = 'Ready to get started?',
-  description = 'Join 27,000+ businesses that trust StateWisePro with their incorporation, accounting, and compliance needs.',
+  description = 'Businesses across the USA, UK, Singapore and Hong Kong trust StateWisePro with their incorporation, accounting, and compliance.',
   primaryCTA = { label: 'Get Started', href: '#' },
   secondaryCTA,
   variant = 'accent',

@@ -140,7 +140,7 @@ export default function ContactPage() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-1">Office</h3>
+                      <h3 className="font-semibold text-foreground mb-1">Mailing address</h3>
                       <p className="text-muted">{CONTACT_INFO.address}</p>
                     </div>
                   </div>

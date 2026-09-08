@@ -1,4 +1,5 @@
 import { CONTACT_INFO } from '@/lib/constants';
+import Link from 'next/link';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -29,9 +30,15 @@ export default function Footer() {
 
         {/* Copyright */}
         <div className="mt-8 pt-8 border-t border-white/10">
-          <p className="text-xs text-white/40">
-            Copyright &copy; 2024&ndash;2026 StateWisePro. All rights reserved.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+            <p className="text-xs text-white/40">
+              Copyright &copy; 2024&ndash;2026 StateWisePro. All rights reserved.
+            </p>
+            <nav className="flex gap-4 text-xs text-white/60" aria-label="Legal">
+              <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            </nav>
+          </div>
         </div>
       </div>
     </footer>

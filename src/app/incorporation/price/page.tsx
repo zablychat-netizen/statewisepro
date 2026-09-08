@@ -1,13 +1,11 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import PricingTable from '@/components/PricingTable';
 import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { ClipboardIcon, FileTextIcon, CloudIcon, ChatIcon } from '@/components/icons';
 
-export const metadata = {
-  title: 'Incorporation Pricing',
-  description: 'Transparent pricing for company incorporation in the USA, UK, Singapore, and Hong Kong. Choose the plan that fits your needs.',
-  alternates: { canonical: 'https://statewisepro.com/incorporation/price' },
-};
+export const metadata: Metadata = pageMeta('Incorporation Pricing', 'Transparent pricing for company incorporation in the USA, UK, Singapore, and Hong Kong. Choose the plan that fits your needs.', '/incorporation/price');
 
 export default function IncorporationPricingPage() {
   return (

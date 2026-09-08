@@ -1,13 +1,11 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import CTABanner from '@/components/CTABanner';
 import { STATS } from '@/lib/constants';
 import { HeartIcon, SparkleIcon, ShieldIcon } from '@/components/icons';
 import Image from 'next/image';
 
-export const metadata = {
-  title: 'About Us',
-  description: 'Learn about StateWisePro - the company behind hassle-free incorporation and accounting for 27,000+ businesses worldwide.',
-  alternates: { canonical: 'https://statewisepro.com/about' },
-};
+export const metadata: Metadata = pageMeta('About Us', 'Learn about StateWisePro - the team behind hassle-free incorporation, accounting and compliance for businesses in the USA, UK, Singapore and Hong Kong.', '/about');
 
 export default function AboutPage() {
   return (
@@ -57,7 +55,7 @@ export default function AboutPage() {
                   We set out to build something better. By combining qualified accountants with proprietary technology, we created a service that handles the boring but essential parts of running a business.
                 </p>
                 <p>
-                  Today, we serve over 27,000 businesses across Singapore, Hong Kong, the UK, and the USA. Our mission remains the same: free entrepreneurs to focus on growth, not paperwork.
+                  Today, we serve businesses across Singapore, Hong Kong, the UK, and the USA. Our mission remains the same: free entrepreneurs to focus on growth, not paperwork.
                 </p>
               </div>
             </div>
@@ -130,7 +128,7 @@ export default function AboutPage() {
       </section>
 
       <CTABanner
-        headline="Join 27,000+ businesses"
+        headline="Join businesses in four countries"
         description="See why entrepreneurs choose StateWisePro for their business admin."
       />
     </>

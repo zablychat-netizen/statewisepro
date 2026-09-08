@@ -1,13 +1,11 @@
+import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/meta';
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { CoinIcon, UserIcon, GlobeIcon, ScaleIcon, MapIcon, BankIcon } from '@/components/icons';
 
-export const metadata = {
-  title: 'International Incorporation for Foreigners',
-  description: 'Incorporate your company in the USA, UK, Singapore, or Hong Kong as a foreigner. No local director needed with our nominee director service.',
-  alternates: { canonical: 'https://statewisepro.com/incorporation/for-foreigners' },
-};
+export const metadata: Metadata = pageMeta('International Incorporation for Foreigners', 'Incorporate your company in the USA, UK, Singapore, or Hong Kong as a foreigner. No local director needed with our nominee director service.', '/incorporation/for-foreigners');
 
 export default function ForeignerIncorporationPage() {
   return (
