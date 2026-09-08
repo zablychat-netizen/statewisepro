@@ -10,6 +10,7 @@ FROM nginx:1.27-alpine AS runner
 ENV PORT=80
 ENV NGINX_ENVSUBST_FILTER=^PORT$
 COPY nginx.conf /etc/nginx/templates/default.conf.template
+COPY security-headers.conf /etc/nginx/security-headers.conf
 RUN rm -f /etc/nginx/conf.d/default.conf
 COPY --from=builder /app/out /usr/share/nginx/html
 EXPOSE 80
