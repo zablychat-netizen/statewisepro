@@ -84,7 +84,7 @@ export default async function StateLlcPage({ params }: Props) {
     { t: 'Open a US business bank account', d: 'Keep business money separate from personal money. Several US banks and fintechs open accounts remotely for non-resident owners.' },
     {
       t: 'Stay compliant every year',
-      d: `${noReport(s) ? `${s.name} has no annual report, but federal filings still apply.` : `File the ${s.report}, due ${s.due}.`} If a non-US person owns 25% or more of a single-member LLC, the LLC must file IRS Form 5472 with a pro forma Form 1120 each year (due April 15 for calendar-year filers). The penalty for missing it is $25,000 per form. US-formed LLCs no longer file beneficial ownership (BOI) reports with FinCEN, after its August 2026 final rule.`,
+      d: `${noReport(s) ? `${s.name} has no annual report, but federal filings still apply.` : `File the ${s.report}, due ${s.due}.`} If a non-US person owns 25% or more of a single-member LLC, the LLC files IRS Form 5472 with a pro forma Form 1120 in any year the LLC has a reportable transaction with its foreign owner (money put in, taken out or lent counts), due April 15 for calendar-year filers. The penalty for a missed form is $25,000. US-formed LLCs no longer file beneficial ownership (BOI) reports with FinCEN, after its August 2026 final rule.`,
     },
   ];
 
@@ -180,7 +180,7 @@ export default async function StateLlcPage({ params }: Props) {
               )}
               {fRank && <li>The {filingShort(s)} filing fee ranks {fRank.rank} of {fRank.of} (1 is the cheapest of the 50 states and DC).</li>}
               {yRank && (s.yearlyUsd === 0
-                ? <li>No recurring state fee, which ties {s.name} for the cheapest state to keep an LLC in.</li>
+                ? <li>No recurring state filing fee, which ties {s.name} for the cheapest state to keep a standard LLC in (state taxes aside).</li>
                 : <li>Ongoing state costs of about {usd(s.yearlyUsd!)} a year rank {yRank.rank} of {yRank.of} (1 is the cheapest).</li>)}
               <li>
                 Not based in {s.name}? Owners with no US location often compare{' '}

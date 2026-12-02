@@ -10,7 +10,7 @@ const URL = `${SITE_URL}${PATH}`;
 
 export const metadata: Metadata = pageMeta(
   'US LLC for Non-Residents (2026): Best State, EIN & Taxes',
-  'How a non-US resident forms a US LLC: Wyoming vs New Mexico vs Delaware fees, getting an EIN without an SSN, banking, and the Form 5472 filing every foreign-owned LLC needs.',
+  'How a non-US resident forms a US LLC: Wyoming vs New Mexico vs Delaware fees, getting an EIN without an SSN, banking, and when a foreign-owned LLC must file Form 5472.',
   PATH,
 );
 
@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: 'Does a foreign-owned LLC pay US tax?',
-    a: 'A single-member LLC is disregarded for US income tax, so the owner is taxed on the LLC income. A non-resident generally owes US income tax only on income effectively connected with a US trade or business, so an LLC run entirely from abroad may owe none. Whether that applies to you depends on the facts; get it reviewed. Separately, Form 5472 with a pro forma Form 1120 is due every year regardless of tax.',
+    a: 'A single-member LLC is disregarded for US income tax, so the owner is taxed on the LLC income. A non-resident generally owes US income tax on income effectively connected with a US trade or business, plus withholding on certain US-source passive income such as US interest, dividends and royalties. An LLC run entirely from abroad may owe no US income tax, but that depends on the facts, so have it reviewed. Form 5472 is a separate information filing, due in any year with reportable transactions between you and the LLC, even when no tax is owed.',
   },
   {
     q: 'Do foreign-owned US LLCs file beneficial ownership (BOI) reports?',
@@ -54,7 +54,7 @@ export default function NonResidentLlcPage() {
           <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">How to form a US LLC as a non-resident</h1>
           <p className="mt-6 text-lg text-foreground leading-relaxed max-w-3xl">
             You do not need to live in the US, hold a visa or have an SSN to own a US LLC. You need a state to form in, a registered agent there,
-            an EIN from the IRS and a US bank account, plus one federal filing every year: Form 5472 with a pro forma Form 1120.
+            an EIN from the IRS and a US bank account, plus Form 5472 with a pro forma Form 1120 in any year the LLC has transactions with you as its owner, which includes the year you fund it.
           </p>
           <p className="mt-3 text-sm text-muted">State fees checked on 2 December 2026. This is general information, not tax or legal advice.</p>
         </div>
@@ -100,9 +100,9 @@ export default function NonResidentLlcPage() {
               ['Appoint a registered agent', 'Required in every state. As a non-resident you will almost always use a commercial agent with an address in the state.'],
               ['File the formation document', 'Usually the Articles of Organization. Your registered agent or formation service files it online; no US visit is needed.'],
               ['Get your EIN', 'Without an SSN or ITIN, file Form SS-4 by fax or mail, or apply by phone through the IRS international line. No ITIN is needed for the EIN.'],
-              ['Open a US business bank account', 'Several US banks and fintechs open accounts remotely for non-resident owners, using your formation documents, EIN and passport.'],
+              ['Open a US business bank account', 'Several US banks and fintechs accept non-resident owners and open accounts remotely, using your formation documents, EIN and passport. Approval is at each bank\u2019s discretion.'],
               ['Check your home-country rules', 'Your own country may require approval or reporting before you fund a foreign company. Indian residents, for example, invest through the ODI route.'],
-              ['File every year', 'Your state report (if any) plus Form 5472 with a pro forma Form 1120, due April 15 for calendar-year LLCs. Missing Form 5472 carries a $25,000 penalty.'],
+              ['Keep up the yearly filings', 'Your state report (if any), plus Form 5472 with a pro forma Form 1120 in any year with reportable transactions between you and the LLC, due April 15 for calendar-year LLCs. A missed Form 5472 carries a $25,000 penalty.'],
             ].map(([t, d], n) => (
               <li key={t} className="bg-white rounded-xl p-6 flex gap-4">
                 <span className="flex-shrink-0 w-9 h-9 rounded-full bg-accent text-white font-bold flex items-center justify-center">{n + 1}</span>
@@ -135,7 +135,7 @@ export default function NonResidentLlcPage() {
 
       <CTABanner
         headline="Form your US LLC from anywhere"
-        description="We file the formation, get your EIN without an SSN and handle Form 5472 every year."
+        description="We file the formation, get your EIN without an SSN and prepare Form 5472 whenever it is due."
         primaryCTA={{ label: 'Talk to us', href: '/contact' }}
         secondaryCTA={{ label: 'See pricing', href: '/incorporation/price' }}
         variant="dark"

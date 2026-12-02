@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: 'Can I start a company if I live in another country?',
-    a: 'Yes. All four countries allow 100% foreign ownership. Singapore needs one locally resident director, which we can provide as a nominee. Hong Kong needs a local company secretary, the UK a UK registered office and a US LLC a registered agent in its state.',
+    a: 'Yes. All four countries allow 100% foreign ownership. Singapore needs at least one locally resident director, which we can provide as a nominee. Hong Kong needs a local company secretary, the UK a UK registered office and a US LLC a registered agent in its state.',
   },
   {
     q: 'Which US state should I form my LLC in?',

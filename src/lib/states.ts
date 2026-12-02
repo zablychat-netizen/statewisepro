@@ -27,8 +27,8 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "Alabama requires a name reservation before you file the Certificate of Formation.",
-      "Instead of an annual report, LLCs file a Business Privilege Tax return with the Alabama Department of Revenue. Small LLCs whose tax works out to $100 or less owe nothing.",
-      "Alabama allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Instead of an annual report, Alabama LLCs deal with the Business Privilege Tax at the Department of Revenue. Since 2024, an LLC whose calculated tax is $100 or less files no return and pays nothing.",
+      "Alabama allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://www.sos.alabama.gov/business-entities/llcs"
@@ -170,7 +170,7 @@ export const STATES: UsState[] = [
       "Delaware LLCs file no annual report but pay a flat $400 tax by June 1. Missing it adds a $200 penalty plus 1.5% interest a month.",
       "Delaware is chosen mostly for its business courts and investor familiarity. Venture-backed startups usually form a Delaware C-Corp rather than an LLC.",
       "If you operate in another state, you must also register your Delaware LLC there as a foreign LLC.",
-      "Delaware allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Delaware allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://corp.delaware.gov/alt-entitytaxinstructions/"
@@ -191,7 +191,7 @@ export const STATES: UsState[] = [
     "facts": [
       "Most businesses in DC also need a Basic Business License, separate from the LLC filing.",
       "DC taxes unincorporated businesses, including many LLCs, under its unincorporated business franchise tax once gross income passes the threshold.",
-      "District of Columbia allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "District of Columbia allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://dlcp.dc.gov/node/1621921"
@@ -290,7 +290,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "LLCs taxed as partnerships in Illinois pay the 1.5% Personal Property Replacement Income Tax on Illinois income, filed with the Department of Revenue.",
-      "Illinois allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Illinois allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://www.ilsos.gov/departments/business_services/limited_liability_companies.html"
@@ -310,7 +310,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "Indiana filings are made online through INBiz, and the report is only due every other year.",
-      "Indiana allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Indiana allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://inbiz.in.gov/"
@@ -330,7 +330,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "Iowa reports are due only in odd-numbered years, so one filing covers two years.",
-      "Iowa allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Iowa allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://sos.iowa.gov/business/formentity.html"
@@ -350,7 +350,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "Kansas moved LLC reports to every 2 years. Check the current fee on the Kansas Secretary of State fee schedule before filing.",
-      "Kansas allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Kansas allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": "We could not confirm the current Kansas fees: the official form we checked lists $160 online, and a 2026 cut has been reported. Check the Kansas Secretary of State fee schedule before filing.",
     "source": "https://sos.ks.gov/business/business.html"
@@ -388,7 +388,7 @@ export const STATES: UsState[] = [
     "cadence": "Every year",
     "publication": null,
     "facts": [
-      "Louisiana raised its LLC fees on October 1, 2026, to $125 for formation and $35 for the annual report.",
+      "Under Act 921, Louisiana raised its LLC fees on October 1, 2026: formation went from $100 to $125 and the annual report from $30 to $35.",
       "Louisiana law is based on civil law rather than the common law used in other states, which affects how contracts and company agreements are read."
     ],
     "verify": null,
@@ -447,7 +447,7 @@ export const STATES: UsState[] = [
     "cadence": "Every year",
     "publication": null,
     "facts": [
-      "Massachusetts has the highest LLC filing and annual report fees in the country: $500 each, plus $20 if filed online."
+      "Massachusetts has some of the highest LLC fees in the country: $500 to form and $500 for each annual report, plus $20 if filed online."
     ],
     "verify": null,
     "source": "https://www.sec.state.ma.us/divisions/corporations/download/Fee_Schedule.pdf"
@@ -524,7 +524,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "Missouri has no annual report for LLCs, so the $50 filing is the only state fee for a standard LLC.",
-      "Missouri allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Missouri allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://www.sos.mo.gov/CMSImages/Business/fees.pdf"
@@ -538,14 +538,14 @@ export const STATES: UsState[] = [
     "yearlyUsd": 20,
     "form": "Articles of Organization",
     "office": "Montana Secretary of State",
-    "report": "$20 annual report (waived if filed between January 1 and April 15 in 2026 and 2027)",
+    "report": "$20 annual report (the state waived the fee for 2026 and has announced a waiver for 2027)",
     "due": "April 15 each year",
     "cadence": "Every year",
     "publication": null,
     "facts": [
       "At $35, Montana has the lowest LLC filing fee in the US.",
       "Montana has no general state sales tax.",
-      "Montana allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Montana allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://sosmt.gov/wp-content/uploads/business_filing_fees.pdf"
@@ -586,7 +586,7 @@ export const STATES: UsState[] = [
     "facts": [
       "Nevada has no state personal or corporate income tax. Its Commerce Tax only applies above $4 million in Nevada gross revenue.",
       "The $425 formation cost bundles three filings: $75 Articles, $150 Initial List and the $200 State Business License.",
-      "Nevada allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Nevada allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://www.nvsos.gov/sos/licensing/state-business-license"
@@ -707,7 +707,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "North Dakota annual reports fall due in November, not spring like most states.",
-      "North Dakota allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "North Dakota allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://sos.nd.gov/business/business-services/business-structures/limited-liability-companies/limited-liability-company-llc/llc-fees.html"
@@ -747,7 +747,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "Oklahoma keeps ongoing costs low with a $25 Annual Certificate.",
-      "Oklahoma allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Oklahoma allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://www.sos.ok.gov/forms/Fm0074.PDF"
@@ -766,7 +766,7 @@ export const STATES: UsState[] = [
     "cadence": "Every year",
     "publication": null,
     "facts": [
-      "Oregon has no general sales tax.",
+      "Oregon LLCs file their annual report by the anniversary of registration each year.",
       "Oregon has no sales tax, but its Corporate Activity Tax applies once Oregon commercial activity passes $1 million."
     ],
     "verify": null,
@@ -786,7 +786,7 @@ export const STATES: UsState[] = [
     "cadence": "Every year",
     "publication": null,
     "facts": [
-      "Pennsylvania only started requiring LLC annual reports in 2025. From 2027, LLCs that skip it can be administratively dissolved.",
+      "Pennsylvania only started requiring LLC annual reports in 2025. LLCs that miss a report due in 2027 or later can be administratively dissolved six months after the due date.",
       "The $7 Pennsylvania annual report is one of the lowest recurring LLC fees in the US."
     ],
     "verify": null,
@@ -845,7 +845,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "South Dakota has no state personal or corporate income tax.",
-      "South Dakota has no state personal or corporate income tax."
+      "The South Dakota annual report costs $55 online and $70 on paper."
     ],
     "verify": null,
     "source": "https://sdsos.gov/general-information/filing-fees.aspx"
@@ -866,7 +866,7 @@ export const STATES: UsState[] = [
     "facts": [
       "Tennessee fees scale with members: $50 per member, with a $300 minimum, for both formation and the annual report.",
       "Tennessee LLCs may also owe franchise and excise tax to the Department of Revenue.",
-      "Tennessee allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Tennessee allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://sos-prod.tnsosgovfiles.com/s3fs-public/document/SS-4270%20LLC.pdf"
@@ -888,7 +888,7 @@ export const STATES: UsState[] = [
       "Texas has no annual report fee, but every LLC files a Public Information Report with the Comptroller by May 15.",
       "Texas franchise tax is $0 for LLCs with revenue under $2.65 million in the 2026 and 2027 report years.",
       "Texas has no state personal income tax.",
-      "Texas allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Texas allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://www.sos.state.tx.us/corp/instructions/205.shtml"
@@ -908,7 +908,7 @@ export const STATES: UsState[] = [
     "publication": null,
     "facts": [
       "Utah keeps both formation ($59) and the annual renewal ($18) low.",
-      "Utah allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Utah allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://corporations.utah.gov/wp-content/uploads/2023/04/currentfees.pdf"
@@ -927,7 +927,7 @@ export const STATES: UsState[] = [
     "cadence": "Every year",
     "publication": null,
     "facts": [
-      "Many Vermont LLCs taxed as partnerships also owe a $250 minimum business entity tax to the Department of Taxes.",
+      "Vermont LLCs taxed as partnerships may also owe a $250 minimum business entity tax to the Department of Taxes.",
       "Because the report is tied to the fiscal year, a calendar-year Vermont LLC files by March 31."
     ],
     "verify": null,
@@ -1029,7 +1029,7 @@ export const STATES: UsState[] = [
       "Wyoming has no state personal or corporate income tax, a main reason non-US founders choose it.",
       "The annual license tax is $60, or $0.0002 per dollar of assets located in Wyoming if that is more.",
       "Wyoming Articles do not list members, so owners are not on the public record.",
-      "Wyoming allows series LLCs, where one LLC holds separate series, each with its own assets and liabilities."
+      "Wyoming allows series LLCs: one LLC with separate series that can each hold their own assets. The liability walls depend on keeping the records the statute requires, and other states may not honor them."
     ],
     "verify": null,
     "source": "https://sos.wyo.gov/business/docs/businessfees.pdf"
@@ -1042,7 +1042,7 @@ export const getState = (slug: string) => STATES.find((s) => s.slug === slug);
 export function computedFacts(s: UsState): string[] {
   const out: string[] = [];
   const zero = STATES.filter((x) => x.yearlyUsd === 0).length;
-  if (s.yearlyUsd === 0) out.push(`${s.name} is one of ${zero} states (counting DC) with no recurring state fee for a standard LLC.`);
+  if (s.yearlyUsd === 0) out.push(`${s.name} is one of ${zero} states (counting DC) with no recurring state filing fee for a standard LLC (state taxes aside).`);
   const byFiling = [...STATES].sort((a, b) => a.filingUsd - b.filingUsd);
   const pos = byFiling.findIndex((x) => x.filingUsd >= s.filingUsd);
   if (pos < 10) out.push(`The ${s.name} filing fee is one of the 10 lowest in the US.`);

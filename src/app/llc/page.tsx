@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     q: 'What else does an LLC cost after formation?',
-    a: 'Expect a registered agent fee each year, the state annual or biennial report fee shown in the table, and any state tax. Foreign-owned single-member LLCs must also file IRS Form 5472 with a pro forma Form 1120 every year; the penalty for missing it starts at $25,000.',
+    a: 'Expect a registered agent fee each year, the state annual or biennial report fee shown in the table, and any state tax. Foreign-owned single-member LLCs also file IRS Form 5472 with a pro forma Form 1120 in any year the LLC has a reportable transaction with its foreign owner (money put in, taken out or lent counts); the penalty for a missed form starts at $25,000.',
   },
 ];
 
