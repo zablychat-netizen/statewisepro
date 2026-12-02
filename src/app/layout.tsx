@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -45,10 +46,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${playfair.variable} antialiased`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+        <JsonLd
+          data={{
               '@context': 'https://schema.org',
               '@type': 'Organization',
               '@id': `${siteUrl}/#organization`,
@@ -72,21 +71,17 @@ export default function RootLayout({
                 telephone: '+1 201 293 6628',
                 availableLanguage: 'en',
               },
-            }),
-          }}
+            }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
+        <JsonLd
+          data={{
               '@context': 'https://schema.org',
               '@type': 'WebSite',
               '@id': `${siteUrl}/#website`,
               name: 'StateWisePro',
               url: siteUrl,
               publisher: { '@id': `${siteUrl}/#organization` },
-            }),
-          }}
+            }}
         />
         <Navbar />
         <main>{children}</main>

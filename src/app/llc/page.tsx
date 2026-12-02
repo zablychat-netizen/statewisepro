@@ -116,6 +116,7 @@ export default function LlcHubPage() {
             <li><Link href="/llc/wyoming" className="text-accent underline">Wyoming</Link>: $100 to form, $60 minimum a year, no state income tax, owners not on the public record.</li>
             <li><Link href="/llc/new-mexico" className="text-accent underline">New Mexico</Link>: $50 to form and no annual report, the cheapest to keep.</li>
             <li><Link href="/llc/delaware" className="text-accent underline">Delaware</Link>: $110 to form and a $400 annual tax; mainly chosen when investors expect it.</li>
+            <li>Full walkthrough: <Link href="/us-llc-for-non-residents" className="text-accent underline">US LLC for non-residents</Link>, and for Indian founders, <Link href="/us-llc-from-india" className="text-accent underline">US LLC from India</Link>.</li>
             <li><Link href="/llc/texas" className="text-accent underline">Texas</Link> and <Link href="/llc/florida" className="text-accent underline">Florida</Link>: no state personal income tax and large markets, if you plan to operate there.</li>
           </ul>
         </div>

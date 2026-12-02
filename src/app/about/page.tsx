@@ -18,7 +18,7 @@ export default function AboutPage() {
               We make business <span className="text-accent italic">admin simple</span>
             </h1>
             <p className="text-lg md:text-xl text-muted leading-relaxed">
-              Founded in 2024, StateWisePro combines expert accountants with smart technology to help entrepreneurs focus on what they do best — building their businesses.
+              StateWisePro is an online company incorporation, accounting and corporate secretary service for founders in the USA, UK, Singapore and Hong Kong. Founded in 2024, we pair expert accountants with smart software so you can focus on building your business.
             </p>
           </div>
         </div>
@@ -49,7 +49,7 @@ export default function AboutPage() {
               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">Our story</h2>
               <div className="space-y-4 text-muted leading-relaxed">
                 <p>
-                  StateWisePro was born out of frustration. Our founders experienced firsthand how painful business admin could be — mountains of paperwork, confusing regulations, and hours wasted on compliance.
+                  StateWisePro was born out of frustration. Our founders experienced firsthand how painful business admin could be: mountains of paperwork, confusing regulations, and hours wasted on compliance.
                 </p>
                 <p>
                   We set out to build something better. By combining qualified accountants with proprietary technology, we created a service that handles the boring but essential parts of running a business.

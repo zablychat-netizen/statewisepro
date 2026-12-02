@@ -31,7 +31,7 @@ export default function Footer() {
         {/* Copyright */}
         <div className="mt-8 pt-8 border-t border-white/10">
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-white/70">
               Copyright &copy; 2024&ndash;2026 StateWisePro. All rights reserved.
             </p>
             <nav className="flex gap-4 text-xs text-white/60" aria-label="Legal">

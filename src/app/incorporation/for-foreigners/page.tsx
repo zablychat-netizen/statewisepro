@@ -48,7 +48,7 @@ export default function ForeignerIncorporationPage() {
         headline="Start a company in Singapore, USA, UK, or Hong Kong"
         highlightedText="from anywhere in the world"
         description="You don't need to be local to register a company. We provide nominee directors, registered addresses, and handle all compliance remotely across all four jurisdictions."
-        primaryCTA={{ label: 'Get Started', href: '#' }}
+        primaryCTA={{ label: 'Get Started', href: '/contact' }}
         secondaryCTA={{ label: 'See Pricing', href: '/incorporation/price' }}
       />
 
@@ -63,7 +63,7 @@ export default function ForeignerIncorporationPage() {
           },
           {
             title: 'No Local Director Needed',
-            description: 'Use our nominee director service — no need to find a local director yourself.',
+            description: 'Use our nominee director service, so you do not need to find a local director yourself.',
             icon: <UserIcon size={22} />,
           },
           {

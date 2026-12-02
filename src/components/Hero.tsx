@@ -17,7 +17,7 @@ export default function Hero({
   headline,
   highlightedText,
   description,
-  primaryCTA = { label: 'Get Started', href: '#' },
+  primaryCTA = { label: 'Get Started', href: '/contact' },
   secondaryCTA,
   showRating = false,
   imageSrc,
@@ -62,8 +62,8 @@ export default function Hero({
                 src={imageSrc}
                 alt={imageAlt}
                 width={500}
-                height={400}
-                className="w-full max-w-md rounded-2xl"
+                height={500}
+                className="w-full h-auto max-w-md rounded-2xl"
                 priority
               />
             </div>

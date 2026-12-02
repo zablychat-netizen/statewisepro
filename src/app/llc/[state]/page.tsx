@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { pageMeta, SITE_URL } from '@/lib/meta';
 import {
-  STATES, getState, FEES_CHECKED_ISO, isIndexed, rankOf, similarStates, usd, type UsState,
+  STATES, getState, FEES_CHECKED_ISO, isIndexed, allFacts, rankOf, similarStates, usd, type UsState,
 } from '@/lib/states';
 import JsonLd, { breadcrumbs, faqPage } from '@/components/JsonLd';
 import CTABanner from '@/components/CTABanner';
@@ -51,7 +51,7 @@ function faqsFor(s: UsState) {
       a: `Yes. ${s.name} has no citizenship or residency rule for LLC owners. You need a registered agent with a street address in ${s.name}, and an EIN, which you can get from the IRS without a Social Security Number.`,
     },
   ];
-  if (s.facts[0]) faqs.push({ q: `What is different about forming an LLC in ${s.name}?`, a: s.facts.join(' ') });
+  faqs.push({ q: `What is different about forming an LLC in ${s.name}?`, a: allFacts(s).join(' ') });
   return faqs;
 }
 
@@ -84,7 +84,7 @@ export default async function StateLlcPage({ params }: Props) {
     { t: 'Open a US business bank account', d: 'Keep business money separate from personal money. Several US banks and fintechs open accounts remotely for non-resident owners.' },
     {
       t: 'Stay compliant every year',
-      d: `${noReport(s) ? `${s.name} has no annual report, but federal filings still apply.` : `File the ${s.report}, due ${s.due}.`} If a non-US person owns 25% or more of a single-member LLC, the LLC must file IRS Form 5472 with a pro forma Form 1120 each year (due April 15 for calendar-year filers). The penalty for missing it is $25,000 per form.`,
+      d: `${noReport(s) ? `${s.name} has no annual report, but federal filings still apply.` : `File the ${s.report}, due ${s.due}.`} If a non-US person owns 25% or more of a single-member LLC, the LLC must file IRS Form 5472 with a pro forma Form 1120 each year (due April 15 for calendar-year filers). The penalty for missing it is $25,000 per form. US-formed LLCs no longer file beneficial ownership (BOI) reports with FinCEN, after its August 2026 final rule.`,
     },
   ];
 
@@ -165,13 +165,19 @@ export default async function StateLlcPage({ params }: Props) {
           <div>
             <h2 className="text-2xl font-bold text-foreground mb-4">What to know about {s.name}</h2>
             <ul className="space-y-3 list-disc pl-5 text-muted leading-relaxed">
-              {s.facts.map((f) => <li key={f}>{f}</li>)}
+              {allFacts(s).map((f) => <li key={f}>{f}</li>)}
               {s.publication && <li>{s.publication}</li>}
             </ul>
           </div>
           <div>
             <h2 className="text-2xl font-bold text-foreground mb-4">How {s.name} compares</h2>
             <ul className="space-y-3 list-disc pl-5 text-muted leading-relaxed">
+              {s.yearlyUsd != null && (
+                <li>
+                  In state fees: about {usd(s.filingUsd)} to form{s.publication ? ', plus publication costs' : ''}, then{' '}
+                  {s.yearlyUsd === 0 ? 'no recurring state fee' : `about ${usd(s.yearlyUsd)} a year`}.
+                </li>
+              )}
               {fRank && <li>The {filingShort(s)} filing fee ranks {fRank.rank} of {fRank.of} (1 is the cheapest of the 50 states and DC).</li>}
               {yRank && (s.yearlyUsd === 0
                 ? <li>No recurring state fee, which ties {s.name} for the cheapest state to keep an LLC in.</li>
@@ -180,7 +186,7 @@ export default async function StateLlcPage({ params }: Props) {
                 Not based in {s.name}? Owners with no US location often compare{' '}
                 <Link href="/llc/wyoming" className="text-accent underline">Wyoming</Link>,{' '}
                 <Link href="/llc/new-mexico" className="text-accent underline">New Mexico</Link> and{' '}
-                <Link href="/llc/delaware" className="text-accent underline">Delaware</Link>. If the business operates in {s.name}, it must register there anyway.
+                <Link href="/llc/delaware" className="text-accent underline">Delaware</Link> (see the <Link href="/us-llc-for-non-residents" className="text-accent underline">non-resident guide</Link>). If the business operates in {s.name}, it must register there anyway.
               </li>
             </ul>
           </div>

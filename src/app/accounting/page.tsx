@@ -29,7 +29,7 @@ export default function AccountingPage() {
         headline="Expert accounting services"
         highlightedText="for your business"
         description="From bookkeeping to tax filing, our team of qualified accountants and smart software keep your finances in order. Focus on growing your business while we handle the numbers."
-        primaryCTA={{ label: 'Get Started', href: '#' }}
+        primaryCTA={{ label: 'Get Started', href: '/contact' }}
         secondaryCTA={{ label: 'See Pricing', href: '/accounting/price' }}
       />
 

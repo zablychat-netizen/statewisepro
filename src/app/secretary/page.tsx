@@ -28,7 +28,7 @@ export default function SecretaryPage() {
         headline="Corporate secretary services"
         highlightedText="you can rely on"
         description="Companies in many jurisdictions must appoint a qualified company secretary. We handle all your statutory compliance so you stay on the right side of local regulations."
-        primaryCTA={{ label: 'Get Started', href: '#' }}
+        primaryCTA={{ label: 'Get Started', href: '/contact' }}
       />
 
       <FeatureSection

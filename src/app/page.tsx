@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/meta';
+import { pageMeta, SITE_URL } from '@/lib/meta';
+import JsonLd, { faqPage } from '@/components/JsonLd';
 import Hero from '@/components/Hero';
 
 export const metadata: Metadata = pageMeta('StateWisePro - Hassle-free Incorporation & Accounting Worldwide', 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for businesses in the USA, UK, Singapore & Hong Kong.', '');
@@ -15,6 +16,25 @@ import {
   LaptopIcon,
 } from '@/components/icons';
 
+const FAQS = [
+  {
+    q: 'What does StateWisePro do?',
+    a: 'We form companies in the USA, UK, Singapore and Hong Kong, then keep them compliant: bookkeeping, tax filings, annual returns and corporate secretary work, handled online by one team.',
+  },
+  {
+    q: 'Can I start a company if I live in another country?',
+    a: 'Yes. All four countries allow 100% foreign ownership. Singapore needs one locally resident director, which we can provide as a nominee. Hong Kong needs a local company secretary, the UK a UK registered office and a US LLC a registered agent in its state.',
+  },
+  {
+    q: 'Which US state should I form my LLC in?',
+    a: 'Form where the business operates. With no US location, most founders compare Wyoming, New Mexico and Delaware. Our LLC guide lists filing fees, yearly costs and due dates for every state.',
+  },
+  {
+    q: 'What happens after my company is formed?',
+    a: 'You get your formation documents and tax number, then we track every filing deadline, keep your books and prepare your returns, so nothing is missed in the first year or after.',
+  },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -22,7 +42,7 @@ export default function HomePage() {
       <Hero
         headline="Hassle-free incorporation and"
         highlightedText="expert accounting across the globe"
-        primaryCTA={{ label: 'Get Started', href: '#' }}
+        primaryCTA={{ label: 'Get Started', href: '/contact' }}
         showRating
         imageSrc="/images/hero-illustration.webp"
         imageAlt="Business team collaborating with charts and technology"
@@ -110,7 +130,7 @@ export default function HomePage() {
                 href="/accounting"
                 className="inline-flex items-center text-accent font-semibold hover:underline"
               >
-                Learn more
+                Learn more about our accounting services
                 <svg className="ml-2 w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
@@ -141,6 +161,23 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials */}
+      {/* FAQ */}
+      <JsonLd data={faqPage(FAQS, `${SITE_URL}/#faq`)} />
+      <section className="py-16 md:py-24">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground text-center mb-10">Common questions</h2>
+          {FAQS.map((f) => (
+            <details key={f.q} className="bg-beige rounded-xl p-5 mb-3">
+              <summary className="font-semibold text-foreground cursor-pointer">{f.q}</summary>
+              <p className="mt-3 text-muted leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+          <p className="mt-6 text-center text-muted">
+            Comparing US states? See our <Link href="/llc" className="text-accent underline">LLC cost guide for all 50 states and DC</Link>.
+          </p>
+        </div>
+      </section>
+
       <TestimonialSection />
 
       {/* CTA Banner */}

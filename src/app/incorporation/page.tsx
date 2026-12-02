@@ -29,7 +29,7 @@ export default function IncorporationPage() {
         headline="Fast and easy"
         highlightedText="company incorporation worldwide"
         description="Register your company in Singapore, USA, UK, or Hong Kong in just a few steps. Get a registered address, bank account, and all the compliance support you need from day one."
-        primaryCTA={{ label: 'Get Started', href: '#' }}
+        primaryCTA={{ label: 'Get Started', href: '/contact' }}
         secondaryCTA={{ label: 'See Pricing', href: '/incorporation/price' }}
       />
 
