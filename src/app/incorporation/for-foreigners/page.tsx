@@ -1,5 +1,26 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/meta';
+import { pageMeta, SITE_URL } from '@/lib/meta';
+import JsonLd, { breadcrumbs, faqPage } from '@/components/JsonLd';
+import Link from 'next/link';
+
+const FAQS = [
+  {
+    q: 'Can a non-resident own 100% of a company in the USA, UK, Singapore or Hong Kong?',
+    a: 'Yes. All four allow full foreign ownership. What differs is who must be local: Singapore needs at least one director who lives in Singapore, Hong Kong needs a company secretary based in Hong Kong, the UK needs a UK registered office address, and a US LLC needs a registered agent in its state.',
+  },
+  {
+    q: 'Do I need a local director?',
+    a: 'Only in Singapore, where at least one director must be ordinarily resident there. We provide a nominee director for that. The UK, Hong Kong and US LLCs have no local director rule.',
+  },
+  {
+    q: 'Do I need an SSN or ITIN to form a US company?',
+    a: 'No. A US LLC or corporation can be formed without one, and the IRS issues an EIN to owners without an SSN when Form SS-4 is filed by fax, mail or phone.',
+  },
+  {
+    q: 'Which US state should a non-resident choose?',
+    a: 'If you have no US location, Wyoming, New Mexico and Delaware are the usual choices. Our state-by-state guide compares filing fees, yearly costs and due dates for every state.',
+  },
+];
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
@@ -10,6 +31,19 @@ export const metadata: Metadata = pageMeta('International Incorporation for Fore
 export default function ForeignerIncorporationPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${SITE_URL}/incorporation/for-foreigners#service`,
+          name: 'Company incorporation for non-residents',
+          serviceType: 'Incorporation',
+          url: `${SITE_URL}/incorporation/for-foreigners`,
+          provider: { '@id': `${SITE_URL}/#organization` },
+          areaServed: ['United States', 'United Kingdom', 'Singapore', 'Hong Kong'].map((name) => ({ '@type': 'Country', name })),
+        }}
+      />
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'Incorporation', path: '/incorporation' }, { name: 'For foreigners', path: '/incorporation/for-foreigners' }], `${SITE_URL}/incorporation/for-foreigners#breadcrumb`)} />
       <Hero
         headline="Start a company in Singapore, USA, UK, or Hong Kong"
         highlightedText="from anywhere in the world"
@@ -80,6 +114,22 @@ export default function ForeignerIncorporationPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <JsonLd data={faqPage(FAQS, `${SITE_URL}/incorporation/for-foreigners#faq`)} />
+      <section className="py-16 md:py-24">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground text-center mb-10">Questions from founders abroad</h2>
+          {FAQS.map((f) => (
+            <details key={f.q} className="bg-beige rounded-xl p-5 mb-3">
+              <summary className="font-semibold text-foreground cursor-pointer">{f.q}</summary>
+              <p className="mt-3 text-muted leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+          <p className="mt-6 text-center text-muted">
+            Forming in the US? Compare fees in every state in our <Link href="/llc" className="text-accent underline">LLC guide by state</Link>.
+          </p>
         </div>
       </section>
 

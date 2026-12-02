@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/meta';
+import { pageMeta, SITE_URL } from '@/lib/meta';
+import JsonLd, { breadcrumbs } from '@/components/JsonLd';
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import TestimonialSection from '@/components/TestimonialSection';
@@ -11,6 +12,19 @@ export const metadata: Metadata = pageMeta('Company Incorporation | USA, UK, Sin
 export default function IncorporationPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${SITE_URL}/incorporation#service`,
+          name: 'Company incorporation',
+          serviceType: 'Incorporation',
+          url: `${SITE_URL}/incorporation`,
+          provider: { '@id': `${SITE_URL}/#organization` },
+          areaServed: ['United States', 'United Kingdom', 'Singapore', 'Hong Kong'].map((name) => ({ '@type': 'Country', name })),
+        }}
+      />
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'Incorporation', path: '/incorporation' }], `${SITE_URL}/incorporation#breadcrumb`)} />
       <Hero
         headline="Fast and easy"
         highlightedText="company incorporation worldwide"

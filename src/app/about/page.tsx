@@ -61,7 +61,7 @@ export default function AboutPage() {
             </div>
             <div className="bg-gradient-to-br from-beige-light to-beige rounded-2xl h-80 flex items-center justify-center overflow-hidden">
               <Image
-                src="/images/about-story.png"
+                src="/images/about-story.webp"
                 alt="StateWisePro global office"
                 width={400}
                 height={320}

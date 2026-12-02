@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { STATES } from '@/lib/states';
+import { STATES, isIndexed } from '@/lib/states';
 
 export const dynamic = 'force-static';
 
@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     { url: `${baseUrl}/llc`, lastModified: new Date('2026-12-02'), changeFrequency: 'monthly', priority: 0.9 },
-    ...STATES.map((s) => ({
+    ...STATES.filter(isIndexed).map((s) => ({
       url: `${baseUrl}/llc/${s.slug}`,
       lastModified: new Date('2026-12-02'),
       changeFrequency: 'monthly' as const,

@@ -24,7 +24,7 @@ export default function HomePage() {
         highlightedText="expert accounting across the globe"
         primaryCTA={{ label: 'Get Started', href: '#' }}
         showRating
-        imageSrc="/images/hero-illustration.png"
+        imageSrc="/images/hero-illustration.webp"
         imageAlt="Business team collaborating with charts and technology"
       />
 
@@ -38,7 +38,7 @@ export default function HomePage() {
             <ServiceCard
               title="Start My Business"
               description="Start your business in Singapore, USA, UK, or Hong Kong with fast online company incorporation. Plus, a bank account and registered address from day one."
-              imageSrc="/images/service-start-business.png"
+              imageSrc="/images/service-start-business.webp"
               ctas={[
                 { label: 'For locals', href: '/incorporation' },
                 { label: 'For foreigners', href: '/incorporation/for-foreigners' },
@@ -47,7 +47,7 @@ export default function HomePage() {
             <ServiceCard
               title="Switch to StateWisePro"
               description="Get expert accounting and corporate secretarial services alongside easy-to-use software and unlimited bookkeeping."
-              imageSrc="/images/service-accounting.png"
+              imageSrc="/images/service-accounting.webp"
               reverse
               ctas={[
                 { label: 'Accounting', href: '/accounting' },

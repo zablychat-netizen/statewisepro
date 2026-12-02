@@ -54,6 +54,7 @@ export default function RootLayout({
               '@id': `${siteUrl}/#organization`,
               name: 'StateWisePro',
               url: siteUrl,
+              logo: `${siteUrl}/logo-statewisepro.svg`,
               description: 'Online company incorporation, accounting and corporate secretary services for businesses in the USA, UK, Singapore and Hong Kong.',
               email: 'hello@statewisepro.com',
               telephone: '+1 201 293 6628',

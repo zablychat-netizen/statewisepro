@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMeta } from '@/lib/meta';
-import { STATES, FEES_CHECKED } from '@/lib/states';
+import { STATES, FEES_CHECKED, FEES_CHECKED_ISO, usd } from '@/lib/states';
+import { SITE_URL } from '@/lib/meta';
 import JsonLd, { breadcrumbs, faqPage } from '@/components/JsonLd';
 import CTABanner from '@/components/CTABanner';
 
 export const metadata: Metadata = pageMeta(
-  'LLC Cost by State (2026): Fees for All 50 States',
+  'LLC Cost by State (2026): Fees for All 50 States and DC',
   'LLC filing fees, annual report fees and due dates for all 50 states and DC, checked against official state sources, with a step-by-step guide for each.',
   '/llc',
 );
@@ -34,7 +35,25 @@ export default function LlcHubPage() {
   return (
     <>
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'LLC by State', path: '/llc' }])} />
-      <JsonLd data={faqPage(FAQS)} />
+      <JsonLd data={faqPage(FAQS, `${SITE_URL}/llc#faq`)} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': `${SITE_URL}/llc#webpage`,
+          url: `${SITE_URL}/llc`,
+          name: 'LLC cost by state',
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          dateModified: FEES_CHECKED_ISO,
+          mainEntity: {
+            '@type': 'ItemList',
+            '@id': `${SITE_URL}/llc#states`,
+            name: 'LLC formation guides by US state',
+            numberOfItems: STATES.length,
+            itemListElement: STATES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: `${SITE_URL}/llc/${s.slug}` })),
+          },
+        }}
+      />
 
       <section className="bg-beige-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
@@ -44,7 +63,7 @@ export default function LlcHubPage() {
           <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight max-w-4xl">
             How to start an LLC in any US state: fees and filings compared
           </h1>
-          <p className="mt-6 text-lg text-muted max-w-3xl leading-relaxed">
+          <p className="mt-6 text-lg text-foreground max-w-3xl leading-relaxed">
             State filing fees run from $35 in Montana to $520 in Massachusetts, and yearly costs from $0 to over $800.
             Below is every state&apos;s formation fee, ongoing filing and due date, checked against official state
             sources in {FEES_CHECKED}. Pick a state for the full step-by-step guide.
@@ -61,7 +80,8 @@ export default function LlcHubPage() {
                 <th scope="col" className="py-3 pr-4">State</th>
                 <th scope="col" className="py-3 pr-4">Filing fee</th>
                 <th scope="col" className="py-3 pr-4">Ongoing state filing</th>
-                <th scope="col" className="py-3">How often</th>
+                <th scope="col" className="py-3 pr-4">How often</th>
+                <th scope="col" className="py-3">Yearly state cost</th>
               </tr>
             </thead>
             <tbody>
@@ -72,7 +92,8 @@ export default function LlcHubPage() {
                   </th>
                   <td className="py-3 pr-4 text-foreground">{s.filing}</td>
                   <td className="py-3 pr-4 text-muted">{s.report}</td>
-                  <td className="py-3 text-muted">{s.cadence}</td>
+                  <td className="py-3 pr-4 text-muted">{s.cadence}</td>
+                  <td className="py-3 text-muted">{s.yearlyUsd == null ? 'Check state' : s.yearlyUsd === 0 ? 'None' : `About ${usd(s.yearlyUsd)}`}</td>
                 </tr>
               ))}
             </tbody>
@@ -81,6 +102,22 @@ export default function LlcHubPage() {
             State fees only; our service fees are on the <Link href="/incorporation/price" className="underline">pricing page</Link>.
             Fees change, so each state page links to its official source.
           </p>
+        </div>
+      </section>
+
+      <section className="pb-12 md:pb-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-foreground mb-4">Which state should you choose?</h2>
+          <p className="text-muted leading-relaxed mb-4">
+            If your business has an office, staff or customers it serves in person in one state, form there: operating in a state
+            means registering there anyway, and forming elsewhere adds a second set of fees. If you have no US location, these are the usual choices:
+          </p>
+          <ul className="space-y-3 list-disc pl-5 text-muted leading-relaxed">
+            <li><Link href="/llc/wyoming" className="text-accent underline">Wyoming</Link>: $100 to form, $60 minimum a year, no state income tax, owners not on the public record.</li>
+            <li><Link href="/llc/new-mexico" className="text-accent underline">New Mexico</Link>: $50 to form and no annual report, the cheapest to keep.</li>
+            <li><Link href="/llc/delaware" className="text-accent underline">Delaware</Link>: $110 to form and a $400 annual tax; mainly chosen when investors expect it.</li>
+            <li><Link href="/llc/texas" className="text-accent underline">Texas</Link> and <Link href="/llc/florida" className="text-accent underline">Florida</Link>: no state personal income tax and large markets, if you plan to operate there.</li>
+          </ul>
         </div>
       </section>
 

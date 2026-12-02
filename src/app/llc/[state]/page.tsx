@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { pageMeta } from '@/lib/meta';
-import { STATES, getState, FEES_CHECKED, type UsState } from '@/lib/states';
+import { pageMeta, SITE_URL } from '@/lib/meta';
+import {
+  STATES, getState, FEES_CHECKED_ISO, isIndexed, rankOf, similarStates, usd, type UsState,
+} from '@/lib/states';
 import JsonLd, { breadcrumbs, faqPage } from '@/components/JsonLd';
 import CTABanner from '@/components/CTABanner';
 
@@ -11,104 +13,109 @@ export const generateStaticParams = () => STATES.map((s) => ({ state: s.slug }))
 
 type Props = { params: Promise<{ state: string }> };
 
+const CHECKED_LABEL = new Date(FEES_CHECKED_ISO).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const noReport = (s: UsState) => s.cadence === 'None';
-// Lowercase a sentence-initial word so a due date reads mid-sentence (keeps month names and acronyms).
-const lc = (t: string) => (/^(On|By|Last|First|Anniversary|Recurring|Reporting|Window|Normally|Within)\b/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
+const filingShort = (s: UsState) => s.filing.split(/ \(| plus| per the/)[0];
+
+function ongoingSentence(s: UsState) {
+  if (noReport(s)) return `${s.name} has no annual report for a standard LLC.`;
+  return `After that, the main state filing is the ${s.report}, due ${s.due}.`;
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getState((await params).state);
   if (!s) return {};
-  const ongoing = noReport(s) ? 'no annual report' : s.cadence === 'Every year' ? 'a yearly state report' : 'a state report every 2 years';
-  return pageMeta(
+  const ongoing = noReport(s) ? 'no annual report' : `${s.report} due ${s.due}`;
+  const meta = pageMeta(
     `Start an LLC in ${s.name} (2026): Fees & Steps`,
-    `${s.name} LLC: ${s.filing.split(' (')[0]} state filing fee, ${ongoing}. Steps, due dates and official sources for US and non-US founders.`,
+    `${s.name} LLC: ${filingShort(s)} to file the ${s.form}, then ${ongoing}. Steps and official sources for US and non-US founders.`.slice(0, 200),
     `/llc/${s.slug}`,
   );
+  return isIndexed(s) ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 function faqsFor(s: UsState) {
-  return [
+  const faqs = [
     {
-      q: `How much does it cost to start an LLC in ${s.name}?`,
-      a: `The ${s.name} state filing fee for Articles of Organization (or Certificate of Formation) is ${s.filing}.${s.publication ? ' A newspaper publication requirement can add to this.' : ''} Add a registered agent and, optionally, a formation service.`,
+      q: `How much does it cost to form an LLC in ${s.name}?`,
+      a: `The state fee to file the ${s.form} with the ${s.office} is ${s.filing}.${s.yearlyUsd != null ? ` Ongoing state costs are about ${usd(s.yearlyUsd)} a year.` : ''}${s.publication ? ' The newspaper publication requirement adds to the first-year cost.' : ''} A registered agent and any formation service are extra.`,
     },
     {
-      q: `Does a ${s.name} LLC have to file an annual report?`,
+      q: noReport(s) ? `Does a ${s.name} LLC file an annual report?` : `When is the ${s.name} LLC report due?`,
       a: noReport(s)
-        ? `No. ${s.name} does not require a periodic report for a standard domestic LLC.${s.note ? ` ${s.note}` : ''}`
-        : `Yes: ${s.report}, ${s.cadence.toLowerCase()}${s.due ? `, due ${lc(s.due)}` : ''}.`,
+        ? `No. ${s.name} does not require an annual report for a standard LLC. Federal tax filings still apply.`
+        : `The ${s.report} is due ${s.due}. Missing it can lead to late fees and, eventually, administrative dissolution.`,
     },
     {
       q: `Can a non-US resident form an LLC in ${s.name}?`,
-      a: `Yes. There is no citizenship or residency requirement. You need a registered agent with a street address in ${s.name}, and an EIN, which non-residents can get from the IRS without a Social Security Number.`,
-    },
-    {
-      q: `Do I need a registered agent in ${s.name}?`,
-      a: `Yes. Every ${s.name} LLC must name a registered agent with a physical address in the state who accepts legal papers during business hours. You can act as your own agent only if you have such an address.`,
+      a: `Yes. ${s.name} has no citizenship or residency rule for LLC owners. You need a registered agent with a street address in ${s.name}, and an EIN, which you can get from the IRS without a Social Security Number.`,
     },
   ];
+  if (s.facts[0]) faqs.push({ q: `What is different about forming an LLC in ${s.name}?`, a: s.facts.join(' ') });
+  return faqs;
 }
 
 export default async function StateLlcPage({ params }: Props) {
   const s = getState((await params).state);
   if (!s) notFound();
+  const url = `${SITE_URL}/llc/${s.slug}`;
   const faqs = faqsFor(s);
-  const i = STATES.indexOf(s);
-  const others = [...STATES.slice(i + 1), ...STATES.slice(0, i)].slice(0, 8);
+  const fRank = rankOf(s, 'filingUsd');
+  const yRank = rankOf(s, 'yearlyUsd');
+  const similar = similarStates(s);
 
   const facts: [string, string][] = [
+    ['Formation document', s.form],
+    ['Filed with', s.office],
     ['State filing fee', s.filing],
-    ['Ongoing state filing', s.report],
-    ['How often', s.cadence],
-    ...(s.due ? [['Due', s.due] as [string, string]] : []),
-    ['Newspaper publication', s.publication ?? 'Not required'],
-    ...(s.note ? [['State tax and other notes', s.note] as [string, string]] : []),
+    ['Main ongoing filing', noReport(s) ? 'None' : s.report],
+    ...(s.due ? [['Due', s.due.charAt(0).toUpperCase() + s.due.slice(1)] as [string, string]] : []),
+    ...(s.yearlyUsd != null ? [['Ongoing state cost', s.yearlyUsd === 0 ? 'No recurring state fee' : `About ${usd(s.yearlyUsd)} a year`] as [string, string]] : []),
+    ['Newspaper publication', s.publication ? 'Required (see below)' : 'Not required'],
   ];
 
   const steps = [
-    {
-      t: 'Choose and check your LLC name',
-      d: `The name must be distinguishable from other businesses on the ${s.name} register and include "LLC", "L.L.C." or "Limited Liability Company". Search the state business database before you file.`,
-    },
-    {
-      t: `Appoint a ${s.name} registered agent`,
-      d: `Your agent needs a street address in ${s.name} (no PO box) and receives court papers and state notices for the LLC.`,
-    },
-    {
-      t: 'File your formation document',
-      d: `File the Articles of Organization (some states call it a Certificate of Formation) with the state. The fee is ${s.filing}.`,
-    },
+    { t: 'Choose and check your LLC name', d: `The name must be distinguishable from other businesses on the ${s.name} register and include "LLC", "L.L.C." or "Limited Liability Company". Search the ${s.office} business database before you file.` },
+    { t: `Appoint a ${s.name} registered agent`, d: `Your agent needs a street address in ${s.name} (no PO box) and receives court papers and state notices for the LLC.` },
+    { t: `File the ${s.form}`, d: `File with the ${s.office}. The state fee is ${s.filing}.` },
     ...(s.publication ? [{ t: 'Meet the publication requirement', d: s.publication }] : []),
-    {
-      t: 'Write an operating agreement',
-      d: 'It sets out who owns the LLC, how profits are split and how decisions are made. Banks often ask for it, and it protects the liability shield for single-member LLCs.',
-    },
-    {
-      t: 'Get an EIN from the IRS',
-      d: 'The EIN is free and is needed for banking and taxes. US persons apply online; owners without an SSN file Form SS-4 by fax or mail.',
-    },
-    {
-      t: 'Open a US business bank account',
-      d: 'Keep business money separate from personal money. Several US banks and fintechs open accounts remotely for non-resident owners.',
-    },
+    { t: 'Write an operating agreement', d: 'It sets out who owns the LLC, how profits are split and how decisions are made. Banks usually ask for it, and it supports the liability shield for single-member LLCs.' },
+    { t: 'Get an EIN from the IRS', d: 'The EIN is free. You can apply online if the responsible party has an SSN or ITIN; otherwise file Form SS-4 by fax or mail, or apply by phone through the IRS international line.' },
+    { t: 'Open a US business bank account', d: 'Keep business money separate from personal money. Several US banks and fintechs open accounts remotely for non-resident owners.' },
     {
       t: 'Stay compliant every year',
-      d: noReport(s)
-        ? `${s.name} has no periodic report for a standard LLC, but federal tax filings still apply. Foreign-owned single-member LLCs must file IRS Form 5472 with a pro forma Form 1120 every year.`
-        : `File the ${s.report} (${s.cadence.toLowerCase()}${s.due ? `, due ${lc(s.due)}` : ''}). Foreign-owned single-member LLCs must also file IRS Form 5472 with a pro forma Form 1120 every year.`,
+      d: `${noReport(s) ? `${s.name} has no annual report, but federal filings still apply.` : `File the ${s.report}, due ${s.due}.`} If a non-US person owns 25% or more of a single-member LLC, the LLC must file IRS Form 5472 with a pro forma Form 1120 each year (due April 15 for calendar-year filers). The penalty for missing it is $25,000 per form.`,
     },
   ];
 
   return (
     <>
       <JsonLd
-        data={breadcrumbs([
-          { name: 'Home', path: '' },
-          { name: 'LLC by State', path: '/llc' },
-          { name: s.name, path: `/llc/${s.slug}` },
-        ])}
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: `How to start an LLC in ${s.name}`,
+          inLanguage: 'en',
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          publisher: { '@id': `${SITE_URL}/#organization` },
+          dateModified: FEES_CHECKED_ISO,
+          breadcrumb: { '@id': `${url}#breadcrumb` },
+          mainEntity: { '@id': `${url}#faq` },
+        }}
       />
-      <JsonLd data={faqPage(faqs)} />
+      <JsonLd
+        data={breadcrumbs(
+          [
+            { name: 'Home', path: '' },
+            { name: 'LLC by State', path: '/llc' },
+            { name: s.name, path: `/llc/${s.slug}` },
+          ],
+          `${url}#breadcrumb`,
+        )}
+      />
+      <JsonLd data={faqPage(faqs, `${url}#faq`)} />
 
       <section className="bg-beige-light">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
@@ -117,12 +124,12 @@ export default async function StateLlcPage({ params }: Props) {
             <Link href="/llc" className="hover:text-accent">LLC by State</Link> / <span>{s.name}</span>
           </nav>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">How to start an LLC in {s.name}</h1>
-          <p className="mt-6 text-lg text-muted leading-relaxed max-w-3xl">
-            Forming a {s.name} LLC costs {s.filing} in state fees.{' '}
-            {noReport(s)
-              ? `${s.name} has no annual report for a standard LLC.`
-              : `After that, ${s.name} requires a ${s.report.charAt(0).toLowerCase() + s.report.slice(1)} (${s.cadence.toLowerCase()}).`}{' '}
-            Here is every step, fee and deadline, checked against the official state source in {FEES_CHECKED}.
+          <p className="mt-6 text-lg text-foreground leading-relaxed max-w-3xl">
+            Forming a {s.name} LLC costs {s.filing} in state fees to file the {s.form} with the {s.office}. {ongoingSentence(s)}
+          </p>
+          <p className="mt-3 text-sm text-muted">
+            Fees checked on {CHECKED_LABEL} against the published state fee schedule (
+            <a href={s.source} rel="nofollow noopener" target="_blank" className="underline">source</a>). State fees change; confirm before filing.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="inline-flex items-center px-8 py-3.5 font-semibold text-white bg-accent hover:bg-accent-hover rounded-full">
@@ -148,9 +155,35 @@ export default async function StateLlcPage({ params }: Props) {
             ))}
           </dl>
           <p className="mt-4 text-xs text-muted">
-            Source: <a href={s.source} rel="nofollow noopener" target="_blank" className="underline">official {s.name} fee information</a>. State fees only; our service fees are on the{' '}
-            <Link href="/incorporation/price" className="underline">pricing page</Link>.
+            State fees only. Our service fees are on the <Link href="/incorporation/price" className="underline">pricing page</Link>.
           </p>
+        </div>
+      </section>
+
+      <section className="pb-12 md:pb-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-8 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-bold text-foreground mb-4">What to know about {s.name}</h2>
+            <ul className="space-y-3 list-disc pl-5 text-muted leading-relaxed">
+              {s.facts.map((f) => <li key={f}>{f}</li>)}
+              {s.publication && <li>{s.publication}</li>}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold text-foreground mb-4">How {s.name} compares</h2>
+            <ul className="space-y-3 list-disc pl-5 text-muted leading-relaxed">
+              {fRank && <li>The {filingShort(s)} filing fee ranks {fRank.rank} of {fRank.of} (1 is the cheapest of the 50 states and DC).</li>}
+              {yRank && (s.yearlyUsd === 0
+                ? <li>No recurring state fee, which ties {s.name} for the cheapest state to keep an LLC in.</li>
+                : <li>Ongoing state costs of about {usd(s.yearlyUsd!)} a year rank {yRank.rank} of {yRank.of} (1 is the cheapest).</li>)}
+              <li>
+                Not based in {s.name}? Owners with no US location often compare{' '}
+                <Link href="/llc/wyoming" className="text-accent underline">Wyoming</Link>,{' '}
+                <Link href="/llc/new-mexico" className="text-accent underline">New Mexico</Link> and{' '}
+                <Link href="/llc/delaware" className="text-accent underline">Delaware</Link>. If the business operates in {s.name}, it must register there anyway.
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -175,8 +208,8 @@ export default async function StateLlcPage({ params }: Props) {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-foreground mb-4">How StateWisePro helps</h2>
           <p className="text-muted leading-relaxed max-w-3xl">
-            We file your {s.name} formation documents, get your EIN (including for owners without an SSN), and track
-            every state and federal deadline after that. Founders outside the US can do all of it remotely, see{' '}
+            We prepare and file your {s.form}, get your EIN (including for owners without an SSN), and track your {s.name} and
+            federal deadlines after that. Founders outside the US can do all of it remotely, see{' '}
             <Link href="/incorporation/for-foreigners" className="text-accent underline">incorporation for foreigners</Link>. Once
             you are running, our <Link href="/accounting" className="text-accent underline">accounting and tax team</Link> handles
             bookkeeping and filings like Form 5472.
@@ -186,7 +219,7 @@ export default async function StateLlcPage({ params }: Props) {
 
       <section className="py-12 md:py-16 bg-beige">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-foreground mb-8">{s.name} LLC FAQ</h2>
+          <h2 className="text-3xl font-bold text-foreground mb-8">{s.name} LLC questions</h2>
           {faqs.map((f) => (
             <details key={f.q} className="bg-white rounded-xl p-5 mb-3">
               <summary className="font-semibold text-foreground cursor-pointer">{f.q}</summary>
@@ -198,9 +231,9 @@ export default async function StateLlcPage({ params }: Props) {
 
       <section className="py-12">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-foreground mb-4">Compare other states</h2>
+          <h2 className="text-2xl font-bold text-foreground mb-4">States with similar yearly costs</h2>
           <ul className="flex flex-wrap gap-3">
-            {others.map((o) => (
+            {similar.map((o) => (
               <li key={o.slug}>
                 <Link href={`/llc/${o.slug}`} className="inline-block px-4 py-2 rounded-full border border-beige-dark text-sm hover:border-accent hover:text-accent">
                   LLC in {o.name}
@@ -208,7 +241,7 @@ export default async function StateLlcPage({ params }: Props) {
               </li>
             ))}
             <li>
-              <Link href="/llc" className="inline-block px-4 py-2 rounded-full bg-foreground text-white text-sm">All 50 states</Link>
+              <Link href="/llc" className="inline-block px-4 py-2 rounded-full bg-foreground text-white text-sm">All states and DC</Link>
             </li>
           </ul>
         </div>

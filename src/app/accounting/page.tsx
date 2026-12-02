@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/meta';
+import { pageMeta, SITE_URL } from '@/lib/meta';
+import JsonLd, { breadcrumbs } from '@/components/JsonLd';
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import TestimonialSection from '@/components/TestimonialSection';
@@ -11,6 +12,19 @@ export const metadata: Metadata = pageMeta('Accounting Services', 'Expert accoun
 export default function AccountingPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${SITE_URL}/accounting#service`,
+          name: 'Accounting, bookkeeping and tax filing',
+          serviceType: 'Accounting',
+          url: `${SITE_URL}/accounting`,
+          provider: { '@id': `${SITE_URL}/#organization` },
+          areaServed: ['United States', 'United Kingdom', 'Singapore', 'Hong Kong'].map((name) => ({ '@type': 'Country', name })),
+        }}
+      />
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'Accounting', path: '/accounting' }], `${SITE_URL}/accounting#breadcrumb`)} />
       <Hero
         headline="Expert accounting services"
         highlightedText="for your business"

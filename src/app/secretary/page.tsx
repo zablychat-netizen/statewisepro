@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { pageMeta } from '@/lib/meta';
+import { pageMeta, SITE_URL } from '@/lib/meta';
+import JsonLd, { breadcrumbs } from '@/components/JsonLd';
 import Hero from '@/components/Hero';
 import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
@@ -10,6 +11,19 @@ export const metadata: Metadata = pageMeta('Company Secretary Services', 'Reliab
 export default function SecretaryPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${SITE_URL}/secretary#service`,
+          name: 'Corporate secretary services',
+          serviceType: 'Corporate secretary',
+          url: `${SITE_URL}/secretary`,
+          provider: { '@id': `${SITE_URL}/#organization` },
+          areaServed: ['United States', 'United Kingdom', 'Singapore', 'Hong Kong'].map((name) => ({ '@type': 'Country', name })),
+        }}
+      />
+      <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'Corporate secretary', path: '/secretary' }], `${SITE_URL}/secretary#breadcrumb`)} />
       <Hero
         headline="Corporate secretary services"
         highlightedText="you can rely on"
