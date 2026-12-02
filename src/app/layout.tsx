@@ -74,6 +74,19 @@ export default function RootLayout({
             }),
           }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              '@id': `${siteUrl}/#website`,
+              name: 'StateWisePro',
+              url: siteUrl,
+              publisher: { '@id': `${siteUrl}/#organization` },
+            }),
+          }}
+        />
         <Navbar />
         <main>{children}</main>
         <Footer />

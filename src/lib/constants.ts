@@ -19,6 +19,7 @@ export const NAV_LINKS = [
     children: [
       { label: 'For Locals', href: '/incorporation' },
       { label: 'For Foreigners', href: '/incorporation/for-foreigners' },
+      { label: 'US LLC by State', href: '/llc' },
     ],
   },
   {

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { STATES } from '@/lib/states';
 
 export const dynamic = 'force-static';
 
@@ -56,6 +57,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    { url: `${baseUrl}/llc`, lastModified: new Date('2026-12-02'), changeFrequency: 'monthly', priority: 0.9 },
+    ...STATES.map((s) => ({
+      url: `${baseUrl}/llc/${s.slug}`,
+      lastModified: new Date('2026-12-02'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     { url: `${baseUrl}/privacy`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${baseUrl}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     {

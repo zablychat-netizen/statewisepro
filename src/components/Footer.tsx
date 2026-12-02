@@ -35,6 +35,7 @@ export default function Footer() {
               Copyright &copy; 2024&ndash;2026 StateWisePro. All rights reserved.
             </p>
             <nav className="flex gap-4 text-xs text-white/60" aria-label="Legal">
+              <Link href="/llc" className="hover:text-white transition-colors">LLC by State</Link>
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             </nav>
