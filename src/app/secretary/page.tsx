@@ -6,7 +6,7 @@ import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { ClipboardIcon, CalendarIcon, UsersIcon, MapPinIcon, BookOpenIcon, ClockIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('Company Secretary Services', 'Reliable corporate secretary services for your company. Stay compliant with US state requirements.', '/secretary');
+export const metadata: Metadata = pageMeta('Corporate Secretary Services for US Companies', 'Reliable corporate secretary services for your US company: annual reports, meeting minutes and company records. Stay compliant with US state requirements.', '/secretary');
 
 export default function SecretaryPage() {
   return (

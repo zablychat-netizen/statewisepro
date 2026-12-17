@@ -7,7 +7,7 @@ import TestimonialSection from '@/components/TestimonialSection';
 import CTABanner from '@/components/CTABanner';
 import { BookOpenIcon, ReceiptIcon, ChartBarIcon, MoneyIcon, BankIcon, TrendUpIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('Accounting Services', 'Expert accounting, tax filing, and bookkeeping services for US businesses. Unlimited bookkeeping with smart software.', '/accounting');
+export const metadata: Metadata = pageMeta('US Accounting, Bookkeeping & Tax Filing', 'Expert accounting, tax filing, and bookkeeping services for US businesses. Unlimited bookkeeping with smart software.', '/accounting');
 
 export default function AccountingPage() {
   return (

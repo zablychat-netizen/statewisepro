@@ -10,7 +10,7 @@ const URL = `${SITE_URL}${PATH}`;
 
 export const metadata: Metadata = pageMeta(
   'US LLC for Non-Residents (2026): Best State, EIN & Taxes',
-  'How a non-US resident forms a US LLC: Wyoming vs New Mexico vs Delaware fees, getting an EIN without an SSN, banking, and when a foreign-owned LLC must file Form 5472.',
+  'How non-US residents form a US LLC: Wyoming, New Mexico and Delaware fees, getting an EIN without an SSN, banking, and when Form 5472 is due.',
   PATH,
 );
 

@@ -5,7 +5,7 @@ import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { LaptopIcon, LinkIcon, ShieldCheckIcon, UsersIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('Accounting Pricing', 'Transparent monthly pricing for bookkeeping, tax filing and financial statements. Plans in USD from $200/month with no hidden fees.', '/accounting/price');
+export const metadata: Metadata = pageMeta('US Accounting Pricing', 'Transparent monthly pricing for bookkeeping, tax filing and financial statements. Plans in USD from $200/month with no hidden fees.', '/accounting/price');
 
 export default function AccountingPricingPage() {
   return (
@@ -47,7 +47,6 @@ export default function AccountingPricingPage() {
               'Monthly financial statements',
               'Corporate tax filing',
               'Unlimited bookkeeping',
-              'GST filing',
               'Priority support',
             ],
             cta: { label: 'Get Started', href: '#' },

@@ -13,7 +13,7 @@ const PAGES: [path: string, lastmod: string][] = [
   ['/incorporation/for-foreigners', '2026-12-17'],
   ['/incorporation/price', '2026-12-17'],
   ['/accounting', '2026-12-17'],
-  ['/accounting/price', '2026-09-07'],
+  ['/accounting/price', '2026-12-17'],
   ['/secretary', '2026-12-17'],
   ['/contact', '2026-09-07'],
   ['/privacy', '2026-12-17'],

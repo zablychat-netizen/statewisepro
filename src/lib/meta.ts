@@ -7,7 +7,8 @@ const OG_IMAGE = { url: '/images/hero-illustration.png', width: 1024, height: 10
 export function pageMeta(title: string, description: string, path = ''): Metadata {
   const url = `${SITE_URL}${path}`;
   return {
-    title: path ? title : { absolute: title },
+    // Google cuts titles near 60 characters: drop the ' | StateWisePro' suffix when it would not fit.
+    title: path && title.length <= 45 ? title : { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { type: 'website', locale: 'en_US', siteName: 'StateWisePro', url, title, description, images: [OG_IMAGE] },

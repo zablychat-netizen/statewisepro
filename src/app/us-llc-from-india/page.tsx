@@ -10,7 +10,7 @@ const URL = `${SITE_URL}${PATH}`;
 
 export const metadata: Metadata = pageMeta(
   'How to Start a US LLC from India (2026): ODI, LRS & Tax',
-  'Indian residents can own a US LLC through the ODI route. Steps, the USD 250,000 LRS limit, APR and Schedule FA filings in India, plus the US EIN and Form 5472 rules.',
+  'Indian residents can own a US LLC through the ODI route. Steps, the USD 250,000 LRS limit, APR and Schedule FA filings, plus US EIN and Form 5472 rules.',
   PATH,
 );
 

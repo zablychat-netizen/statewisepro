@@ -3,9 +3,9 @@ import { pageMeta } from '@/lib/meta';
 import PricingTable from '@/components/PricingTable';
 import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
-import { ClipboardIcon, FileTextIcon, CloudIcon, ChatIcon } from '@/components/icons';
+import { ClipboardIcon, CloudIcon, ChatIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('Incorporation Pricing', 'Transparent pricing for company incorporation in the USA. Choose the plan that fits your needs.', '/incorporation/price');
+export const metadata: Metadata = pageMeta('US Incorporation Pricing', 'Transparent pricing for company incorporation in the USA. Choose the plan that fits your needs.', '/incorporation/price');
 
 export default function IncorporationPricingPage() {
   return (
@@ -29,7 +29,6 @@ export default function IncorporationPricingPage() {
             description: 'Everything you need for a basic incorporation.',
             features: [
               'Government registration',
-              'Company constitution',
               'First year registered address',
               'First year company secretary',
               'Digital document storage',
@@ -43,8 +42,6 @@ export default function IncorporationPricingPage() {
             features: [
               'Everything in Essentials',
               'Bank account opening assistance',
-              'Aspire business account setup',
-              'Employment Pass guidance',
               'Priority support',
             ],
             cta: { label: 'Get Started', href: '#' },
@@ -56,7 +53,6 @@ export default function IncorporationPricingPage() {
             description: 'For foreign entrepreneurs who need full support.',
             features: [
               'Everything in Standard',
-              'Nominee director (1 year)',
               'Multiple bank account openings',
               'Tax advisory consultation',
               'Dedicated account manager',
@@ -69,10 +65,9 @@ export default function IncorporationPricingPage() {
       <FeatureSection
         headline="All plans include"
         background="beige"
-        columns={4}
+        columns={3}
         features={[
           { title: 'Government Filing', description: 'We handle all government registrations and filings.', icon: <ClipboardIcon size={22} /> },
-          { title: 'Constitution', description: 'Customised company constitution prepared for you.', icon: <FileTextIcon size={22} /> },
           { title: 'Digital Storage', description: 'Secure access to all your company documents online.', icon: <CloudIcon size={22} /> },
           { title: 'Expert Support', description: 'Chat, email and phone support from our team.', icon: <ChatIcon size={22} /> },
         ]}

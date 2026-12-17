@@ -15,7 +15,22 @@ type Props = { params: Promise<{ state: string }> };
 
 const CHECKED_LABEL = new Date(FEES_CHECKED_ISO).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const noReport = (s: UsState) => s.cadence === 'None';
-const filingShort = (s: UsState) => s.filing.split(/ \(| plus| per the/)[0];
+const filingShort = (s: UsState) => s.filing.split(/ \(| plus| per the/)[0].replace(/,$/, '');
+
+// Longest version that fits Google's ~160 characters, always ending on a full sentence.
+// Drops the due date before it drops any fee detail.
+function metaDescription(s: UsState) {
+  const start = `${s.name} LLC: ${filingShort(s)} to file the ${s.form.replace(/ \([^)]*\)/, '')}, then ${noReport(s) ? 'no annual report' : s.report}`;
+  const full = s.due ? `${start} due ${s.due}.` : `${start}.`;
+  const trimmed = full.replace(', starting the year after formation', '');
+  const options = [
+    `${full} Steps and official sources for US and non-US founders.`,
+    `${full} Steps and official sources.`,
+    `${trimmed} Steps and official sources.`,
+    trimmed,
+  ];
+  return options.find((o) => o.length <= 160) ?? `${start}.`;
+}
 
 function ongoingSentence(s: UsState) {
   if (noReport(s)) return `${s.name} has no annual report for a standard LLC.`;
@@ -25,10 +40,9 @@ function ongoingSentence(s: UsState) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getState((await params).state);
   if (!s) return {};
-  const ongoing = noReport(s) ? 'no annual report' : `${s.report} due ${s.due}`;
   const meta = pageMeta(
     `Start an LLC in ${s.name} (2026): Fees & Steps`,
-    `${s.name} LLC: ${filingShort(s)} to file the ${s.form}, then ${ongoing}. Steps and official sources for US and non-US founders.`.slice(0, 200),
+    metaDescription(s),
     `/llc/${s.slug}`,
   );
   return isIndexed(s) ? meta : { ...meta, robots: { index: false, follow: true } };
