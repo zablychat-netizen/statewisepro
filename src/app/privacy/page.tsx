@@ -9,10 +9,10 @@ export default function PrivacyPage() {
   return (
     <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 prose prose-neutral">
       <h1 className="text-4xl font-bold text-foreground mb-2">Privacy Policy</h1>
-      <p className="text-sm text-muted mb-10">Last updated: 7 September 2026</p>
+      <p className="text-sm text-muted mb-10">Last updated: 17 December 2026</p>
 
       <h2 className="text-2xl font-bold text-foreground mt-10 mb-3">Who we are</h2>
-      <p className="text-muted mb-4">StateWisePro (&quot;we&quot;, &quot;us&quot;) provides online company incorporation, accounting and corporate secretary services for businesses in the United States, United Kingdom, Singapore and Hong Kong. You can reach us at <a href={`mailto:${CONTACT_INFO.email}`} className="text-accent hover:underline">{CONTACT_INFO.email}</a>.</p>
+      <p className="text-muted mb-4">StateWisePro (&quot;we&quot;, &quot;us&quot;) provides online company incorporation, accounting and corporate secretary services for businesses in the United States. You can reach us at <a href={`mailto:${CONTACT_INFO.email}`} className="text-accent hover:underline">{CONTACT_INFO.email}</a>.</p>
 
       <h2 className="text-2xl font-bold text-foreground mt-10 mb-3">What we collect</h2>
       <ul className="list-disc pl-6 text-muted space-y-2 mb-4">
@@ -26,10 +26,10 @@ export default function PrivacyPage() {
       <p className="text-muted mb-4">We use your data to respond to enquiries, deliver the services you have engaged us for, meet know-your-customer and anti-money-laundering obligations that apply to incorporation and accounting providers, and file documents with government registries, tax authorities and banks on your behalf.</p>
 
       <h2 className="text-2xl font-bold text-foreground mt-10 mb-3">Who we share it with</h2>
-      <p className="text-muted mb-4">We share your data only where necessary to deliver the service: company registries and tax authorities in the relevant jurisdiction, partner banks when you ask us to help open an account, and the software and hosting providers we use to run our business. We do not sell personal data.</p>
+      <p className="text-muted mb-4">We share your data only where necessary to deliver the service: state business registries and tax authorities, partner banks when you ask us to help open an account, and the software and hosting providers we use to run our business. We do not sell personal data.</p>
 
       <h2 className="text-2xl font-bold text-foreground mt-10 mb-3">How long we keep it</h2>
-      <p className="text-muted mb-4">We keep identity and financial records for as long as required by the laws of the jurisdiction your company is registered in, which is typically five to seven years after the end of the engagement. Contact-form enquiries that do not lead to an engagement are deleted within 12 months.</p>
+      <p className="text-muted mb-4">We keep identity and financial records for as long as required by US federal law and the laws of the state your company is registered in, which is typically five to seven years after the end of the engagement. Contact-form enquiries that do not lead to an engagement are deleted within 12 months.</p>
 
       <h2 className="text-2xl font-bold text-foreground mt-10 mb-3">Your rights</h2>
       <p className="text-muted mb-4">Depending on where you live, you may have the right to access, correct, delete or export your personal data, and to object to or restrict certain processing. Email us at <a href={`mailto:${CONTACT_INFO.email}`} className="text-accent hover:underline">{CONTACT_INFO.email}</a> and we will respond within 30 days.</p>

@@ -5,12 +5,12 @@ import Link from 'next/link';
 
 const FAQS = [
   {
-    q: 'Can a non-resident own 100% of a company in the USA, UK, Singapore or Hong Kong?',
-    a: 'Yes. All four allow full foreign ownership. What differs is who must be local: Singapore needs at least one director who lives in Singapore, Hong Kong needs a company secretary based in Hong Kong, the UK needs a UK registered office address, and a US LLC needs a registered agent in its state.',
+    q: 'Can a non-resident own 100% of a US company?',
+    a: 'Yes. A US LLC or C corporation can be fully foreign-owned. The only local requirement is a registered agent in the state where the company is formed.',
   },
   {
     q: 'Do I need a local director?',
-    a: 'Only in Singapore, where at least one director must be ordinarily resident there. We provide a nominee director for that. The UK, Hong Kong and US LLCs have no local director rule.',
+    a: 'No. US LLCs and corporations do not need a manager or director who lives in the US.',
   },
   {
     q: 'Do I need an SSN or ITIN to form a US company?',
@@ -26,7 +26,7 @@ import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { CoinIcon, UserIcon, GlobeIcon, ScaleIcon, MapIcon, BankIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('International Incorporation for Foreigners', 'Incorporate your company in the USA, UK, Singapore, or Hong Kong as a foreigner. No local director needed with our nominee director service.', '/incorporation/for-foreigners');
+export const metadata: Metadata = pageMeta('US Incorporation for Foreigners', 'Incorporate your company in the USA as a foreigner. 100% foreign ownership, no US-resident director and no SSN needed.', '/incorporation/for-foreigners');
 
 export default function ForeignerIncorporationPage() {
   return (
@@ -40,50 +40,50 @@ export default function ForeignerIncorporationPage() {
           serviceType: 'Incorporation',
           url: `${SITE_URL}/incorporation/for-foreigners`,
           provider: { '@id': `${SITE_URL}/#organization` },
-          areaServed: ['United States', 'United Kingdom', 'Singapore', 'Hong Kong'].map((name) => ({ '@type': 'Country', name })),
+          areaServed: { '@type': 'Country', name: 'United States' },
         }}
       />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'Incorporation', path: '/incorporation' }, { name: 'For foreigners', path: '/incorporation/for-foreigners' }], `${SITE_URL}/incorporation/for-foreigners#breadcrumb`)} />
       <Hero
-        headline="Start a company in Singapore, USA, UK, or Hong Kong"
+        headline="Start a company in the USA"
         highlightedText="from anywhere in the world"
-        description="You don't need to be local to register a company. We provide nominee directors, registered addresses, and handle all compliance remotely across all four jurisdictions."
+        description="You don't need to live in the US to register a company there. We provide a registered address and handle your compliance remotely."
         primaryCTA={{ label: 'Get Started', href: '/contact' }}
         secondaryCTA={{ label: 'See Pricing', href: '/incorporation/price' }}
       />
 
       <FeatureSection
         headline="Why incorporate with StateWisePro?"
-        description="We operate in four of the world's best jurisdictions for doing business."
+        description="Form and run a US company without living there."
         features={[
           {
-            title: 'Competitive Tax Rates',
-            description: 'Enjoy competitive corporate tax rates across all jurisdictions with various exemptions for new companies.',
+            title: 'Flat Federal Corporate Tax',
+            description: 'US corporations pay a flat 21% federal income tax rate. LLCs are usually taxed through their owners instead.',
             icon: <CoinIcon size={22} />,
           },
           {
             title: 'No Local Director Needed',
-            description: 'Use our nominee director service, so you do not need to find a local director yourself.',
+            description: 'US companies do not need a director or manager who lives in the US.',
             icon: <UserIcon size={22} />,
           },
           {
             title: '100% Foreign Ownership',
-            description: 'Foreign entrepreneurs can own 100% of their company in all our supported jurisdictions.',
+            description: 'Foreign entrepreneurs can own 100% of a US LLC or C corporation.',
             icon: <GlobeIcon size={22} />,
           },
           {
-            title: 'Strong Legal Frameworks',
-            description: 'All four jurisdictions have robust legal systems with strong intellectual property protection.',
+            title: 'Strong Legal Framework',
+            description: 'The US has a robust legal system with strong intellectual property protection.',
             icon: <ScaleIcon size={22} />,
           },
           {
-            title: 'Global Market Access',
-            description: 'Access markets in Asia, Europe, the Americas, and the Middle East from strategic business hubs.',
+            title: 'US Market Access',
+            description: 'Sell to US customers and work with US suppliers through a US company.',
             icon: <MapIcon size={22} />,
           },
           {
             title: 'Easy Banking',
-            description: 'Open a multi-currency corporate bank account with our partner banks.',
+            description: 'We help you open a US business bank account with our partner banks.',
             icon: <BankIcon size={22} />,
           },
         ]}
@@ -103,7 +103,7 @@ export default function ForeignerIncorporationPage() {
               'Proof of residential address (utility bill or bank statement)',
               'Brief description of your business activities',
               'Preferred company name (we\'ll check availability)',
-              'Share capital structure details',
+              'Ownership details (who owns what share)',
               'Signed consent forms (we prepare these for you)',
             ].map((item) => (
               <div key={item} className="flex items-start gap-3 bg-white rounded-xl p-5">
@@ -128,14 +128,14 @@ export default function ForeignerIncorporationPage() {
             </details>
           ))}
           <p className="mt-6 text-center text-muted">
-            Forming in the US? Compare fees in every state in our <Link href="/llc" className="text-accent underline">LLC guide by state</Link>.
+            Choosing a state? Compare fees in every state in our <Link href="/llc" className="text-accent underline">LLC guide by state</Link>.
           </p>
         </div>
       </section>
 
       <CTABanner
         headline="Ready to incorporate from abroad?"
-        description="Our team specialises in helping foreign entrepreneurs set up companies in Singapore, USA, UK, and Hong Kong."
+        description="Our team specialises in helping foreign entrepreneurs set up companies in the USA."
         variant="dark"
       />
     </>

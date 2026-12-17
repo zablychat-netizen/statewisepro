@@ -3,7 +3,7 @@ import { pageMeta, SITE_URL } from '@/lib/meta';
 import JsonLd, { faqPage } from '@/components/JsonLd';
 import Hero from '@/components/Hero';
 
-export const metadata: Metadata = pageMeta('StateWisePro - Hassle-free Incorporation & Accounting Worldwide', 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for businesses in the USA, UK, Singapore & Hong Kong.', '');
+export const metadata: Metadata = pageMeta('StateWisePro - Hassle-free US Incorporation & Accounting', 'Start your US business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for companies in the USA.', '');
 import ServiceCard from '@/components/ServiceCard';
 import PersonaCard from '@/components/PersonaCard';
 import TestimonialSection from '@/components/TestimonialSection';
@@ -19,11 +19,11 @@ import {
 const FAQS = [
   {
     q: 'What does StateWisePro do?',
-    a: 'We form companies in the USA, UK, Singapore and Hong Kong, then keep them compliant: bookkeeping, tax filings, annual returns and corporate secretary work, handled online by one team.',
+    a: 'We form companies in the USA, then keep them compliant: bookkeeping, tax filings, annual reports and corporate secretary work, handled online by one team.',
   },
   {
-    q: 'Can I start a company if I live in another country?',
-    a: 'Yes. All four countries allow 100% foreign ownership. Singapore needs at least one locally resident director, which we can provide as a nominee. Hong Kong needs a local company secretary, the UK a UK registered office and a US LLC a registered agent in its state.',
+    q: 'Can I start a US company if I live in another country?',
+    a: 'Yes. A US LLC or corporation can be 100% foreign-owned, and you do not need an SSN to form one. The company needs a registered agent in the state where it is formed.',
   },
   {
     q: 'Which US state should I form my LLC in?',
@@ -41,7 +41,7 @@ export default function HomePage() {
       {/* Hero */}
       <Hero
         headline="Hassle-free incorporation and"
-        highlightedText="expert accounting across the globe"
+        highlightedText="expert accounting across the USA"
         primaryCTA={{ label: 'Get Started', href: '/contact' }}
         showRating
         imageSrc="/images/hero-illustration.webp"
@@ -57,10 +57,10 @@ export default function HomePage() {
           <div className="space-y-8">
             <ServiceCard
               title="Start My Business"
-              description="Start your business in Singapore, USA, UK, or Hong Kong with fast online company incorporation. Plus, a bank account and registered address from day one."
+              description="Start your business in the USA with fast online company incorporation. Plus, a registered address and help opening a bank account."
               imageSrc="/images/service-start-business.webp"
               ctas={[
-                { label: 'For locals', href: '/incorporation' },
+                { label: 'For US residents', href: '/incorporation' },
                 { label: 'For foreigners', href: '/incorporation/for-foreigners' },
               ]}
             />
@@ -98,7 +98,7 @@ export default function HomePage() {
               bgColor="bg-beige"
             />
             <PersonaCard
-              headline="Companies looking to scale their business globally"
+              headline="Companies looking to scale their business across the USA"
               highlightedWord="Companies"
               icon={<RocketIcon size={28} />}
               bgColor="bg-beige-light"

@@ -20,10 +20,10 @@ const siteUrl = 'https://statewisepro.com';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'StateWisePro - Hassle-free Incorporation & Accounting Worldwide',
+    default: 'StateWisePro - Hassle-free US Incorporation & Accounting',
     template: '%s | StateWisePro',
   },
-  description: 'Start your business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for businesses in the USA, UK, Singapore & Hong Kong.',
+  description: 'Start your US business with fast online company incorporation. Expert accounting, corporate secretary, and compliance services for companies in the USA.',
   authors: [{ name: 'StateWisePro' }],
   robots: {
     index: true,
@@ -54,16 +54,11 @@ export default function RootLayout({
               name: 'StateWisePro',
               url: siteUrl,
               logo: `${siteUrl}/logo-statewisepro.svg`,
-              description: 'Online company incorporation, accounting and corporate secretary services for businesses in the USA, UK, Singapore and Hong Kong.',
+              description: 'Online company incorporation, accounting and corporate secretary services for businesses in the USA.',
               email: 'hello@statewisepro.com',
               telephone: '+1 201 293 6628',
               foundingDate: '2024',
-              areaServed: [
-                { '@type': 'Country', name: 'United States' },
-                { '@type': 'Country', name: 'United Kingdom' },
-                { '@type': 'Country', name: 'Singapore' },
-                { '@type': 'Country', name: 'Hong Kong' },
-              ],
+              areaServed: { '@type': 'Country', name: 'United States' },
               contactPoint: {
                 '@type': 'ContactPoint',
                 contactType: 'sales',

@@ -17,7 +17,7 @@ export const NAV_LINKS = [
     label: 'Incorporation',
     href: '/incorporation',
     children: [
-      { label: 'For Locals', href: '/incorporation' },
+      { label: 'For US Residents', href: '/incorporation' },
       { label: 'For Foreigners', href: '/incorporation/for-foreigners' },
       { label: 'US LLC by State', href: '/llc' },
       { label: 'US LLC for Non-Residents', href: '/us-llc-for-non-residents' },
@@ -48,7 +48,7 @@ export const FOOTER_COLUMNS = [
     title: 'Incorporation',
     links: [
       { label: 'For Foreigners', href: '/incorporation/for-foreigners' },
-      { label: 'For Singaporeans & PRs', href: '/incorporation' },
+      { label: 'For US Residents', href: '/incorporation' },
     ],
   },
   {
@@ -75,8 +75,8 @@ export const FOOTER_COLUMNS = [
 
 export const STATS = [
   { value: '92%', label: 'of customers recommend us' },
-  { value: '5k', label: 'StateWisePro clients worldwide' },
-  { value: '2k', label: 'companies opened globally' },
+  { value: '5k', label: 'StateWisePro clients' },
+  { value: '2k', label: 'companies opened' },
 ];
 
 export const TESTIMONIALS = [

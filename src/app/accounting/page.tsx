@@ -7,7 +7,7 @@ import TestimonialSection from '@/components/TestimonialSection';
 import CTABanner from '@/components/CTABanner';
 import { BookOpenIcon, ReceiptIcon, ChartBarIcon, MoneyIcon, BankIcon, TrendUpIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('Accounting Services', 'Expert accounting, tax filing, and bookkeeping services for businesses worldwide. Unlimited bookkeeping with smart software.', '/accounting');
+export const metadata: Metadata = pageMeta('Accounting Services', 'Expert accounting, tax filing, and bookkeeping services for US businesses. Unlimited bookkeeping with smart software.', '/accounting');
 
 export default function AccountingPage() {
   return (
@@ -21,7 +21,7 @@ export default function AccountingPage() {
           serviceType: 'Accounting',
           url: `${SITE_URL}/accounting`,
           provider: { '@id': `${SITE_URL}/#organization` },
-          areaServed: ['United States', 'United Kingdom', 'Singapore', 'Hong Kong'].map((name) => ({ '@type': 'Country', name })),
+          areaServed: { '@type': 'Country', name: 'United States' },
         }}
       />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'Accounting', path: '/accounting' }], `${SITE_URL}/accounting#breadcrumb`)} />
@@ -49,12 +49,12 @@ export default function AccountingPage() {
           },
           {
             title: 'Financial Statements',
-            description: 'Unaudited financial statements prepared in compliance with local standards.',
+            description: 'Unaudited financial statements prepared for your US company.',
             icon: <ChartBarIcon size={22} />,
           },
           {
             title: 'Sales Tax Filing',
-            description: 'We handle GST/VAT registration and periodic filing when applicable.',
+            description: 'We handle state sales tax registration and periodic filing when applicable.',
             icon: <MoneyIcon size={22} />,
           },
           {
@@ -109,7 +109,7 @@ export default function AccountingPage() {
 
       <CTABanner
         headline="Switch your accounting to StateWisePro"
-        description="Businesses across four countries trust StateWisePro with their accounting and compliance."
+        description="Businesses across the USA trust StateWisePro with their accounting and compliance."
       />
     </>
   );

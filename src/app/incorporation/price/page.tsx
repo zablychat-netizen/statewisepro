@@ -5,7 +5,7 @@ import FeatureSection from '@/components/FeatureSection';
 import CTABanner from '@/components/CTABanner';
 import { ClipboardIcon, FileTextIcon, CloudIcon, ChatIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('Incorporation Pricing', 'Transparent pricing for company incorporation in the USA, UK, Singapore, and Hong Kong. Choose the plan that fits your needs.', '/incorporation/price');
+export const metadata: Metadata = pageMeta('Incorporation Pricing', 'Transparent pricing for company incorporation in the USA. Choose the plan that fits your needs.', '/incorporation/price');
 
 export default function IncorporationPricingPage() {
   return (
@@ -16,7 +16,7 @@ export default function IncorporationPricingPage() {
             Incorporation pricing
           </h1>
           <p className="text-lg text-muted">
-            Transparent, all-inclusive packages to get your company up and running worldwide.
+            Transparent, all-inclusive packages to get your company up and running in the USA.
           </p>
         </div>
       </section>

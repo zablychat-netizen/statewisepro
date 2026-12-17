@@ -1,6 +1,6 @@
 # StateWisePro
 
-> StateWisePro provides online company incorporation, accounting and corporate secretary services for founders in the USA, UK, Singapore and Hong Kong, including non-residents.
+> StateWisePro provides online company incorporation, accounting and corporate secretary services for companies in the USA, including those owned by non-residents.
 
 ## US LLC formation by state
 - [LLC cost by state](https://statewisepro.com/llc): State filing fees, ongoing state filings, due dates and yearly state costs for all 50 states and DC, with official sources.
@@ -13,7 +13,7 @@
 - [US LLC from India](https://statewisepro.com/us-llc-from-india): ODI route, USD 250,000 LRS limit, APR and Schedule FA, plus the US filings.
 
 ## Services
-- [Incorporation for foreigners](https://statewisepro.com/incorporation/for-foreigners): Company formation in the USA, UK, Singapore and Hong Kong for non-residents.
+- [Incorporation for foreigners](https://statewisepro.com/incorporation/for-foreigners): US company formation for non-residents.
 - [Incorporation](https://statewisepro.com/incorporation)
 - [Accounting and tax](https://statewisepro.com/accounting)
 - [Corporate secretary](https://statewisepro.com/secretary)

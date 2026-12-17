@@ -7,7 +7,7 @@ import TestimonialSection from '@/components/TestimonialSection';
 import CTABanner from '@/components/CTABanner';
 import { FormIcon, MapPinIcon, BankIcon, ShieldCheckIcon, TieIcon, ChatIcon } from '@/components/icons';
 
-export const metadata: Metadata = pageMeta('Company Incorporation | USA, UK, Singapore & Hong Kong', 'Register your company online in Singapore, USA, UK, or Hong Kong. Fast, easy incorporation with registered address and bank account from day one.', '/incorporation');
+export const metadata: Metadata = pageMeta('US Company Incorporation', 'Register your US company online in any state. Fast, easy incorporation with a registered address and help opening a bank account.', '/incorporation');
 
 export default function IncorporationPage() {
   return (
@@ -21,14 +21,14 @@ export default function IncorporationPage() {
           serviceType: 'Incorporation',
           url: `${SITE_URL}/incorporation`,
           provider: { '@id': `${SITE_URL}/#organization` },
-          areaServed: ['United States', 'United Kingdom', 'Singapore', 'Hong Kong'].map((name) => ({ '@type': 'Country', name })),
+          areaServed: { '@type': 'Country', name: 'United States' },
         }}
       />
       <JsonLd data={breadcrumbs([{ name: 'Home', path: '' }, { name: 'Incorporation', path: '/incorporation' }], `${SITE_URL}/incorporation#breadcrumb`)} />
       <Hero
         headline="Fast and easy"
-        highlightedText="company incorporation worldwide"
-        description="Register your company in Singapore, USA, UK, or Hong Kong in just a few steps. Get a registered address, bank account, and all the compliance support you need from day one."
+        highlightedText="US company incorporation"
+        description="Register your company in the USA in just a few steps. Get a registered address, help opening a bank account, and all the compliance support you need."
         primaryCTA={{ label: 'Get Started', href: '/contact' }}
         secondaryCTA={{ label: 'See Pricing', href: '/incorporation/price' }}
       />
@@ -44,7 +44,7 @@ export default function IncorporationPage() {
           },
           {
             title: 'Registered Address',
-            description: 'Get a local registered address in your chosen jurisdiction included with your incorporation package.',
+            description: 'Get a registered address in your chosen state included with your incorporation package.',
             icon: <MapPinIcon size={22} />,
           },
           {
@@ -54,12 +54,12 @@ export default function IncorporationPage() {
           },
           {
             title: 'Regulatory Compliance',
-            description: 'All filings and compliance requirements handled by our expert team in each jurisdiction.',
+            description: 'All filings and compliance requirements handled by our expert team in each state.',
             icon: <ShieldCheckIcon size={22} />,
           },
           {
             title: 'Company Secretary',
-            description: 'Mandatory company secretary service included for your first year.',
+            description: 'Corporate secretary service included for your first year.',
             icon: <TieIcon size={22} />,
           },
           {
@@ -97,7 +97,7 @@ export default function IncorporationPage() {
       <TestimonialSection />
       <CTABanner
         headline="Incorporate your company today"
-        description="Join thousands of entrepreneurs who chose StateWisePro for their company incorporation across Singapore, USA, UK, and Hong Kong."
+        description="Join thousands of entrepreneurs who chose StateWisePro for their company incorporation."
       />
     </>
   );

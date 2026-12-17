@@ -4,8 +4,9 @@ import CTABanner from '@/components/CTABanner';
 import { STATS } from '@/lib/constants';
 import { HeartIcon, SparkleIcon, ShieldIcon } from '@/components/icons';
 import Image from 'next/image';
+import Link from 'next/link';
 
-export const metadata: Metadata = pageMeta('About Us', 'Learn about StateWisePro - the team behind hassle-free incorporation, accounting and compliance for businesses in the USA, UK, Singapore and Hong Kong.', '/about');
+export const metadata: Metadata = pageMeta('About Us', 'Learn about StateWisePro - the team behind hassle-free incorporation, accounting and compliance for businesses in the USA.', '/about');
 
 export default function AboutPage() {
   return (
@@ -18,7 +19,7 @@ export default function AboutPage() {
               We make business <span className="text-accent italic">admin simple</span>
             </h1>
             <p className="text-lg md:text-xl text-muted leading-relaxed">
-              StateWisePro is an online company incorporation, accounting and corporate secretary service for founders in the USA, UK, Singapore and Hong Kong. Founded in 2024, we pair expert accountants with smart software so you can focus on building your business.
+              StateWisePro is an online company incorporation, accounting and corporate secretary service for founders building companies in the USA. Founded in 2024, we pair expert accountants with smart software so you can focus on building your business.
             </p>
           </div>
         </div>
@@ -27,11 +28,8 @@ export default function AboutPage() {
       {/* Stats */}
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              ...STATS,
-              { value: '4', label: 'countries worldwide' },
-            ].map((stat) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {STATS.map((stat) => (
               <div key={stat.label} className="text-center">
                 <div className="text-4xl md:text-5xl font-bold text-accent mb-2">{stat.value}</div>
                 <p className="text-muted">{stat.label}</p>
@@ -55,14 +53,14 @@ export default function AboutPage() {
                   We set out to build something better. By combining qualified accountants with proprietary technology, we created a service that handles the boring but essential parts of running a business.
                 </p>
                 <p>
-                  Today, we serve businesses across Singapore, Hong Kong, the UK, and the USA. Our mission remains the same: free entrepreneurs to focus on growth, not paperwork.
+                  Today, we serve businesses across the USA. Our mission remains the same: free entrepreneurs to focus on growth, not paperwork.
                 </p>
               </div>
             </div>
             <div className="bg-gradient-to-br from-beige-light to-beige rounded-2xl h-80 flex items-center justify-center overflow-hidden">
               <Image
-                src="/images/about-story.webp"
-                alt="StateWisePro global office"
+                src="/images/hero-illustration.webp"
+                alt="Team reviewing business charts together"
                 width={400}
                 height={320}
                 className="w-full h-full object-cover rounded-2xl"
@@ -106,29 +104,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Global Presence */}
+      {/* Where we operate */}
       <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-12">Where we operate</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { flag: '🇸🇬', country: 'Singapore', label: 'Headquarters' },
-              { flag: '🇭🇰', country: 'Hong Kong', label: 'Asia Pacific' },
-              { flag: '🇬🇧', country: 'United Kingdom', label: 'Europe' },
-              { flag: '🇺🇸', country: 'United States', label: 'Americas' },
-            ].map((office) => (
-              <div key={office.country} className="bg-beige-light rounded-2xl p-6 hover:shadow-md transition-shadow">
-                <span className="text-5xl mb-3 block">{office.flag}</span>
-                <h3 className="text-lg font-bold text-foreground">{office.country}</h3>
-                <p className="text-sm text-muted">{office.label}</p>
-              </div>
-            ))}
-          </div>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="text-5xl mb-3 block" aria-hidden="true">🇺🇸</span>
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">We work in the United States</h2>
+          <p className="text-lg text-muted">
+            See what it costs to form and run an LLC in our <Link href="/llc" className="text-accent underline">guide to all 50 states and DC</Link>.
+          </p>
         </div>
       </section>
 
       <CTABanner
-        headline="Join businesses in four countries"
+        headline="Join businesses across the USA"
         description="See why entrepreneurs choose StateWisePro for their business admin."
       />
     </>
